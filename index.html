@@ -231,20 +231,22 @@
             </button>
 
             <!-- Nav Pills -->
-            <nav class="flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar">
-                <button data-tab="home" onclick="switchTab('home')" class="nav-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
-                    <i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Beranda</span>
-                </button>
-                <button data-tab="catalog" onclick="switchTab('catalog')" class="nav-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
-                    <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i><span>Katalog</span>
-                </button>
-                <button data-tab="track" onclick="switchTab('track')" class="nav-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
-                    <i data-lucide="search" class="w-3.5 h-3.5"></i><span>Lacak</span>
-                </button>
-                <button data-tab="reviews" onclick="switchTab('reviews')" class="nav-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
-                    <i data-lucide="star" class="w-3.5 h-3.5"></i><span>Testimoni</span>
-                </button>
-                <button data-tab="admin" onclick="switchTab('admin')" class="nav-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap text-slate-600 hover:bg-slate-100" title="Admin">
+            <nav class="flex items-center gap-1 sm:gap-1.5">
+                <div class="hidden md:flex items-center gap-1 sm:gap-1.5">
+                    <button data-tab="home" onclick="switchTab('home')" class="nav-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i><span>Beranda</span>
+                    </button>
+                    <button data-tab="catalog" onclick="switchTab('catalog')" class="nav-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i><span>Katalog</span>
+                    </button>
+                    <button data-tab="track" onclick="switchTab('track')" class="nav-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="search" class="w-3.5 h-3.5"></i><span>Lacak</span>
+                    </button>
+                    <button data-tab="reviews" onclick="switchTab('reviews')" class="nav-btn px-3 sm:px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 whitespace-nowrap">
+                        <i data-lucide="star" class="w-3.5 h-3.5"></i><span>Testimoni</span>
+                    </button>
+                </div>
+                <button data-tab="admin" onclick="switchTab('admin')" class="nav-btn w-9 h-9 rounded-full text-xs sm:text-sm font-semibold transition flex items-center justify-center text-slate-600 hover:bg-slate-100" title="Admin" aria-label="Admin">
                     <i data-lucide="lock" class="w-4 h-4"></i>
                 </button>
                 <button type="button" onclick="toggleTheme()" class="theme-toggle-btn ml-1 px-2.5 py-1.5 rounded-full bg-skysoft hover:bg-blue-100 text-skydeep border border-blue-200 text-sm transition flex items-center justify-center whitespace-nowrap" title="Ganti Tema Pagi / Malam">
@@ -296,14 +298,32 @@
                         </div>
                         <h2 class="text-xl font-bold mb-2">Kenapa pilih kami?</h2>
                         <ul class="space-y-2.5 text-sm text-blue-100">
-                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-pinksoft shrink-0 mt-0.5"></i><span>Dikerjakan tim admin berpengalaman</span></li>
-                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-pinksoft shrink-0 mt-0.5"></i><span>Lacak progress privat dengan ID Order unik</span></li>
-                            <li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-pinksoft shrink-0 mt-0.5"></i><span>Tersedia Inrush &lt; 1x24 jam (+15rb)</span></li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-pinksoft shrink-0 mt-0.5"></i>
+                                <span>Hasil rapi, orisinal, dan sesuai brief yang kamu minta.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-pinksoft shrink-0 mt-0.5"></i>
+                                <span>Harga ramah kantong pelajar & mahasiswa.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-pinksoft shrink-0 mt-0.5"></i>
+                                <span>Bisa lacak progress secara privat pakai ID Order.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-pinksoft shrink-0 mt-0.5"></i>
+                                <span>Privasi data & identitas aman 100%.</span>
+                            </li>
                         </ul>
                     </div>
-                    <div class="relative z-10 mt-6 pt-4 border-t border-white/15 flex items-center justify-between text-xs text-blue-200">
-                        <span>Admin resmi: @diksifriends</span>
-                        <span class="font-bold text-white flex items-center gap-1"><i data-lucide="shield" class="w-3.5 h-3.5 text-pinksoft"></i> Amanah</span>
+                    <div class="relative z-10 mt-6 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-200">
+                        <div class="flex flex-wrap items-center gap-2 min-w-0">
+                            <span id="homeOfficialSocials" class="font-semibold text-white">Follow us:</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-blue-100 border border-white/15">TikTok</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-blue-100 border border-white/15">Instagram</span>
+                            <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-blue-100 border border-white/15">Twitter</span>
+                        </div>
+                        <span class="font-bold text-white flex items-center gap-1 shrink-0"><i data-lucide="shield" class="w-3.5 h-3.5 text-pinksoft"></i> Amanah</span>
                     </div>
                 </div>
             </div>
@@ -321,7 +341,7 @@
                     <div class="w-11 h-11 rounded-2xl bg-pinkpale text-pinksoft flex items-center justify-center shrink-0"><i data-lucide="zap" class="w-5 h-5"></i></div>
                     <div>
                         <div class="font-bold text-navy text-sm">Opsi Inrush</div>
-                        <div class="text-xs text-slate-500">Selesai kilat &lt; 1x24 jam (+Rp15rb).</div>
+                        <div id="homeInrushText" class="text-xs text-slate-500">Selesai kilat &lt; 1x24 jam (+Rp15.000).</div>
                     </div>
                 </div>
                 <div class="bg-white rounded-2xl p-5 border border-blue-100 flex items-center gap-4">
@@ -329,6 +349,60 @@
                     <div>
                         <div class="font-bold text-navy text-sm">Order via WhatsApp</div>
                         <div class="text-xs text-slate-500">Langsung terhubung ke admin.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cara Order Section -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-blue-100 shadow-sm space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-skysoft text-skydeep text-[11px] font-bold mb-2">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Mudah & Cepat
+                        </span>
+                        <h2 class="text-xl sm:text-2xl font-bold text-navy">Cara Order di Diksi Friends</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Ikuti 4 langkah simpel ini buat pesan tugasmu tanpa ribet!</p>
+                    </div>
+                    <button type="button" onclick="switchTab('catalog')" class="btn-df btn-df-soft px-4 py-2 rounded-full text-xs self-start sm:self-auto whitespace-nowrap">
+                        Mulai Pesan →
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-blue-100 flex flex-col gap-2">
+                        <div class="flex items-center justify-between">
+                            <span class="w-8 h-8 rounded-xl bg-skydeep text-white text-xs font-bold flex items-center justify-center">1</span>
+                            <i data-lucide="layout-grid" class="w-4 h-4 text-skydeep"></i>
+                        </div>
+                        <div class="font-bold text-navy text-sm mt-1">Pilih Katalog & Paket</div>
+                        <p class="text-xs text-slate-500 leading-relaxed">Buka tab <strong>Katalog</strong>, pilih jenis layanan dan sub-paket yang kamu butuhkan.</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-blue-100 flex flex-col gap-2">
+                        <div class="flex items-center justify-between">
+                            <span class="w-8 h-8 rounded-xl bg-pinksoft text-white text-xs font-bold flex items-center justify-center">2</span>
+                            <i data-lucide="clipboard-edit" class="w-4 h-4 text-pinksoft"></i>
+                        </div>
+                        <div class="font-bold text-navy text-sm mt-1">Isi Form & Deadline</div>
+                        <p class="text-xs text-slate-500 leading-relaxed">Masukkan nama, jumlah halaman/soal/slide, serta tanggal & jam deadline (otomatis <strong>Inrush</strong> jika &lt; 24 jam).</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-blue-100 flex flex-col gap-2">
+                        <div class="flex items-center justify-between">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center justify-center">3</span>
+                            <i data-lucide="send" class="w-4 h-4 text-emerald-600"></i>
+                        </div>
+                        <div class="font-bold text-navy text-sm mt-1">Kirim ke WhatsApp</div>
+                        <p class="text-xs text-slate-500 leading-relaxed">Centang persetujuan S&K lalu klik kirim. Kamu otomatis terhubung ke Admin untuk konfirmasi & DP.</p>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-slate-50 border border-blue-100 flex flex-col gap-2">
+                        <div class="flex items-center justify-between">
+                            <span class="w-8 h-8 rounded-xl bg-navy text-white text-xs font-bold flex items-center justify-center">4</span>
+                            <i data-lucide="radar" class="w-4 h-4 text-navy"></i>
+                        </div>
+                        <div class="font-bold text-navy text-sm mt-1">Lacak Progress & Terima</div>
+                        <p class="text-xs text-slate-500 leading-relaxed">Pantau pengerjaan secara privat lewat tab <strong>Lacak</strong> menggunakan <strong>ID Order</strong> milikmu.</p>
                     </div>
                 </div>
             </div>
@@ -439,20 +513,17 @@
                 <form onsubmit="handleAdminLogin(event)" class="space-y-3 mt-5 text-left">
                     <div>
                         <label class="text-xs font-semibold text-slate-600 block mb-1">Username</label>
-                        <input type="text" id="loginUser" value="admin" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-skydeep" required>
+                        <input type="text" id="loginUser" placeholder="Masukkan username" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-skydeep" required>
                     </div>
                     <div>
                         <label class="text-xs font-semibold text-slate-600 block mb-1">Password</label>
-                        <input type="password" id="loginPass" value="admin123" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-skydeep" required>
+                        <input type="password" id="loginPass" placeholder="Masukkan password" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-skydeep" required>
                     </div>
                     <p id="loginError" class="text-xs text-rose-600 font-semibold hidden"></p>
                     <button type="submit" class="w-full py-2.5 rounded-full bg-navy hover:bg-slate-800 text-white font-semibold text-sm transition">
                         Masuk Dashboard
                     </button>
                 </form>
-                <div class="mt-4 p-3 rounded-xl bg-skysoft text-[11px] text-slate-600">
-                    Akun demo: <strong>admin</strong> / <strong>admin123</strong>
-                </div>
                 <button onclick="switchTab('home')" class="mt-4 text-xs font-semibold text-skydeep hover:underline inline-flex items-center gap-1">
                     <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Kembali ke Beranda
                 </button>
@@ -745,13 +816,44 @@
                         </div>
 
                         <!-- SECTION: TEAM & FEE 80% -->
-                        <div id="adm-sec-team" class="adm-section hidden">
+                        <div id="adm-sec-team" class="adm-section hidden space-y-5">
+                            <!-- Pengaturan Fee Admin, Kas & Inrush -->
+                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm space-y-3">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <h3 class="font-bold text-navy flex items-center gap-2 text-sm sm:text-base">
+                                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-skydeep"></i> Pengaturan Fee & Inrush Order
+                                    </h3>
+                                    <span id="settingsPreviewBadge" class="text-[11px] font-bold bg-skysoft text-skydeep px-3 py-1 rounded-full">Admin 80% • Kas 20% • Inrush Rp15.000</span>
+                                </div>
+                                <form onsubmit="handleSaveSettings(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs items-end">
+                                    <div>
+                                        <label class="font-semibold text-slate-600 block mb-1">Biaya Inrush (&lt; 24 jam) [Rp]</label>
+                                        <input type="text" inputmode="numeric" id="setInrushFee" value="15000" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold text-navy focus:outline-none focus:ring-2 focus:ring-skydeep" required>
+                                    </div>
+                                    <div>
+                                        <label class="font-semibold text-slate-600 block mb-1">Fee Admin (%)</label>
+                                        <input type="number" min="0" max="100" id="setAdminRate" value="80" oninput="previewKasRate()" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold text-navy focus:outline-none focus:ring-2 focus:ring-skydeep" required>
+                                    </div>
+                                    <div>
+                                        <label class="font-semibold text-slate-600 block mb-1">Fee Kas (Otomatis %)</label>
+                                        <input type="text" id="setKasRatePreview" value="20%" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-500" readonly>
+                                    </div>
+                                    <button type="submit" class="py-2 px-4 rounded-xl bg-skydeep hover:bg-blue-700 text-white font-bold transition whitespace-nowrap">
+                                        Simpan Pengaturan
+                                    </button>
+                                    <div class="sm:col-span-4">
+                                        <label class="font-semibold text-slate-600 block mb-1">Teks Follow Us / Sosmed (tampil di Beranda)</label>
+                                        <input type="text" id="setOfficialSocials" placeholder="Contoh: Follow us @diksifriends" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-skydeep">
+                                    </div>
+                                </form>
+                            </div>
+
                             <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm flex flex-col justify-between">
                                 <div>
                                     <h3 class="font-bold text-navy flex items-center gap-2 mb-1">
-                                        <i data-lucide="users" class="w-4 h-4 text-pinksoft"></i> Tim Admin & Fee (80%)
+                                        <i data-lucide="users" class="w-4 h-4 text-pinksoft"></i> Tim Admin & Fee (<span class="fee-rate-label">80%</span>)
                                     </h3>
-                                    <p class="text-xs text-slate-500 mb-4">Klik nama admin untuk membuka <strong>pop-up</strong> daftar kerjaan (yang sudah & belum dikerjakan) beserta status fee 80%.</p>
+                                    <p class="text-xs text-slate-500 mb-4">Klik nama admin untuk membuka <strong>pop-up</strong> daftar kerjaan (yang sudah & belum dikerjakan) beserta status fee.</p>
                                     <div id="adminWorkloadList" class="space-y-2.5 max-h-[520px] overflow-y-auto custom-scroll pr-1"></div>
                                 </div>
                                 <form onsubmit="handleAddAdminMember(event)" class="mt-5 pt-4 border-t border-slate-100 flex gap-2">
@@ -893,7 +995,7 @@
                     <input type="checkbox" id="coInrush" onchange="updateCheckoutTotal()" class="mt-0.5 w-4 h-4 accent-rose-600 rounded">
                     <div class="text-xs">
                         <div class="font-bold text-rose-700 flex items-center gap-1.5 flex-wrap">
-                            <span class="flex items-center gap-1"><i data-lucide="zap" class="w-3.5 h-3.5"></i> Inrush Order (&lt; 1x24 jam) + Rp15.000</span>
+                            <span class="flex items-center gap-1"><i data-lucide="zap" class="w-3.5 h-3.5"></i> Inrush Order (&lt; 1x24 jam) + <span id="coInrushFeeLabel">Rp15.000</span></span>
                             <span id="autoInrushBadge" class="hidden text-[9px] font-bold px-2 py-0.5 rounded-full bg-rose-600 text-white">⚡ Otomatis</span>
                         </div>
                         <div class="text-rose-600/80">Otomatis aktif jika deadline kurang dari 24 jam dari sekarang.</div>
@@ -925,7 +1027,7 @@
                     <ul class="mt-2.5 pl-4 list-disc space-y-1 text-slate-600 text-[11px]">
                         <li>DP minimal 50% sebelum pengerjaan dimulai, pelunasan sebelum file final dikirim.</li>
                         <li>Estimasi harga dapat menyesuaikan tingkat kesulitan & revisi di luar brief awal.</li>
-                        <li>Inrush order (&lt; 1x24 jam) dikenakan tambahan biaya prioritas Rp15.000.</li>
+                        <li>Inrush order (&lt; 1x24 jam) dikenakan tambahan biaya prioritas <span id="snkInrushFeeLabel">Rp15.000</span>.</li>
                         <li>Data dan identitas pelanggan dijaga kerahasiaannya 100%.</li>
                     </ul>
                 </details>
@@ -972,17 +1074,7 @@
 
             <!-- Body List Pill Kartu Paket (Tampilan Baru) -->
             <div class="p-5 sm:p-6 overflow-y-auto custom-scroll space-y-3">
-                <!-- Pemilih Style Tampilan Paket -->
-                <div class="flex flex-wrap items-center justify-between gap-2 pb-1">
-                    <span class="text-[11px] font-semibold text-slate-400">Gaya tampilan:</span>
-                    <div class="inline-flex items-center gap-1 p-1 rounded-full bg-slate-100 border border-slate-200/70">
-                        <button type="button" data-plan-style="pill" onclick="setPlanModalStyle('pill')" class="plan-style-btn px-3 py-1 rounded-full text-[11px] font-bold transition bg-skydeep text-white shadow-sm">List Pill</button>
-                        <button type="button" data-plan-style="grid" onclick="setPlanModalStyle('grid')" class="plan-style-btn px-3 py-1 rounded-full text-[11px] font-bold transition text-slate-600 hover:text-skydeep">Grid Kartu</button>
-                        <button type="button" data-plan-style="minimal" onclick="setPlanModalStyle('minimal')" class="plan-style-btn px-3 py-1 rounded-full text-[11px] font-bold transition text-slate-600 hover:text-skydeep">Minimalis</button>
-                    </div>
-                </div>
-
-                <div id="plansModalList" class="space-y-2.5"></div>
+                <div id="plansModalList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
 
                 <div class="p-3.5 rounded-2xl bg-skysoft border border-blue-100 text-[11px] text-slate-600 leading-relaxed flex items-start gap-2.5">
                     <span class="text-sm leading-none">💡</span>
@@ -1110,9 +1202,25 @@
     </div>
 
     <!-- Footer -->
-    <footer class="py-5 text-center text-xs text-slate-500">
+    <footer class="py-5 pb-24 md:pb-5 text-center text-xs text-slate-500">
         © 2026 <span class="font-bold text-navy">Diksi Friends</span> • Partner Nugas Santai & Amanah
     </footer>
+
+    <!-- Floating Bottom Navigation Bar (Khusus Tampilan HP - Tanpa Geser) -->
+    <nav id="mobileFloatingNav" class="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-sm bg-white/95 backdrop-blur-md border border-blue-100 shadow-2xl shadow-blue-900/15 rounded-full px-2 py-1.5 grid grid-cols-4 gap-1">
+        <button data-tab="home" onclick="switchTab('home')" class="nav-btn py-2 px-1 rounded-full text-[11px] font-semibold transition flex flex-col items-center justify-center gap-0.5 text-slate-600">
+            <i data-lucide="sparkles" class="w-4 h-4"></i><span>Beranda</span>
+        </button>
+        <button data-tab="catalog" onclick="switchTab('catalog')" class="nav-btn py-2 px-1 rounded-full text-[11px] font-semibold transition flex flex-col items-center justify-center gap-0.5 text-slate-600">
+            <i data-lucide="layout-grid" class="w-4 h-4"></i><span>Katalog</span>
+        </button>
+        <button data-tab="track" onclick="switchTab('track')" class="nav-btn py-2 px-1 rounded-full text-[11px] font-semibold transition flex flex-col items-center justify-center gap-0.5 text-slate-600">
+            <i data-lucide="search" class="w-4 h-4"></i><span>Lacak</span>
+        </button>
+        <button data-tab="reviews" onclick="switchTab('reviews')" class="nav-btn py-2 px-1 rounded-full text-[11px] font-semibold transition flex flex-col items-center justify-center gap-0.5 text-slate-600">
+            <i data-lucide="star" class="w-4 h-4"></i><span>Testi</span>
+        </button>
+    </nav>
 
     <!-- Firebase SDK (Real-time Sync) -->
     <script type="module">
@@ -1209,6 +1317,13 @@
                     if (typeof window.refreshAllViews === 'function') window.refreshAllViews();
                 }, handleSnapErr('customers'));
 
+                onSnapshot(basePath('settings'), (snap) => {
+                    const cfg = snap.docs.find(d => d.id === 'pricing');
+                    if (cfg && typeof window.applyAppSettings === 'function') {
+                        window.applyAppSettings(cfg.data());
+                    }
+                }, handleSnapErr('settings'));
+
                 window.fbReady = true;
             } catch (err) {
                 console.error('Inisialisasi Firebase gagal:', err);
@@ -1219,10 +1334,80 @@
     </script>
 
     <script>
-        // ======================== CONSTANTS (CLEAN SLATE) ========================
+        // ======================== CONSTANTS (DINAMIS & BISA DIUBAH DI ADMIN) ========================
         const ADMIN_WA_NUMBER = '6281234567890'; // Ganti dengan nomor WA admin Diksi Friends
-        const INRUSH_FEE = 15000;
-        const ADMIN_FEE_RATE = 0.80; // 80% fee admin, 20% fee kas
+        let INRUSH_FEE = 15000;
+        let ADMIN_FEE_RATE = 0.80; // 80% fee admin, 20% fee kas
+        let OFFICIAL_SOCIALS = 'Follow us:';
+
+        window.applyAppSettings = function (cfg) {
+            if (!cfg) return;
+            if (typeof cfg.inrushFee === 'number' && cfg.inrushFee >= 0) INRUSH_FEE = cfg.inrushFee;
+            if (typeof cfg.adminFeeRate === 'number' && cfg.adminFeeRate >= 0 && cfg.adminFeeRate <= 1) ADMIN_FEE_RATE = cfg.adminFeeRate;
+            if (typeof cfg.officialSocials === 'string' && cfg.officialSocials.trim()) OFFICIAL_SOCIALS = cfg.officialSocials.trim();
+            updateSettingsLabels();
+            if (typeof window.refreshAllViews === 'function') window.refreshAllViews();
+        };
+
+        function updateSettingsLabels() {
+            const adminPct = Math.round(ADMIN_FEE_RATE * 100);
+            const kasPct = 100 - adminPct;
+            const inrushText = formatRupiah(INRUSH_FEE);
+
+            const homeEl = document.getElementById('homeInrushText');
+            if (homeEl) homeEl.textContent = `Selesai kilat < 1x24 jam (+${inrushText}).`;
+            const socEl = document.getElementById('homeOfficialSocials');
+            if (socEl) socEl.textContent = OFFICIAL_SOCIALS;
+            const socInp = document.getElementById('setOfficialSocials');
+            if (socInp && document.activeElement !== socInp) socInp.value = OFFICIAL_SOCIALS;
+            const coLbl = document.getElementById('coInrushFeeLabel');
+            if (coLbl) coLbl.textContent = inrushText;
+            const snkLbl = document.getElementById('snkInrushFeeLabel');
+            if (snkLbl) snkLbl.textContent = inrushText;
+            const badge = document.getElementById('settingsPreviewBadge');
+            if (badge) badge.textContent = `Admin ${adminPct}% • Kas ${kasPct}% • Inrush ${inrushText}`;
+
+            const inrushInp = document.getElementById('setInrushFee');
+            if (inrushInp && document.activeElement !== inrushInp) inrushInp.value = INRUSH_FEE;
+            const rateInp = document.getElementById('setAdminRate');
+            if (rateInp && document.activeElement !== rateInp) rateInp.value = adminPct;
+            const kasPrev = document.getElementById('setKasRatePreview');
+            if (kasPrev) kasPrev.value = `${kasPct}%`;
+
+            document.querySelectorAll('.fee-rate-label').forEach(el => {
+                el.textContent = `${adminPct}%`;
+            });
+        }
+
+        function previewKasRate() {
+            const rateInp = document.getElementById('setAdminRate');
+            const kasPrev = document.getElementById('setKasRatePreview');
+            if (!rateInp || !kasPrev) return;
+            const val = Math.max(0, Math.min(100, Number(rateInp.value || 0)));
+            kasPrev.value = `${100 - val}%`;
+        }
+
+        async function handleSaveSettings(e) {
+            e.preventDefault();
+            const newInrush = parseNumeric(document.getElementById('setInrushFee').value);
+            const newAdminPct = Math.max(0, Math.min(100, Number(document.getElementById('setAdminRate').value || 0)));
+            const newSocials = (document.getElementById('setOfficialSocials')?.value || '').trim() || 'Follow us:';
+            INRUSH_FEE = newInrush;
+            ADMIN_FEE_RATE = newAdminPct / 100;
+            OFFICIAL_SOCIALS = newSocials;
+
+            await window.fbSync.saveDoc('settings', 'pricing', {
+                inrushFee: INRUSH_FEE,
+                adminFeeRate: ADMIN_FEE_RATE,
+                officialSocials: OFFICIAL_SOCIALS,
+                updatedAt: new Date().toISOString()
+            });
+
+            updateSettingsLabels();
+            updateCheckoutTotal();
+            renderAdmin();
+            showToast(`Pengaturan disimpan! Admin ${newAdminPct}% • Kas ${100 - newAdminPct}% • Inrush ${formatRupiah(newInrush)}`);
+        }
 
         // ======================== STATE (SEMUA DATA DIKOSONGKAN) ========================
         let servicesData = [];
@@ -1348,11 +1533,22 @@
 
             const header = document.getElementById('mainHeader');
             if (header) header.classList.toggle('hidden', tabName === 'admin');
+            const mobileNav = document.getElementById('mobileFloatingNav');
+            if (mobileNav) mobileNav.classList.toggle('hidden', tabName === 'admin');
             if (window.lucide) lucide.createIcons();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // ======================== PUBLIC: KATALOG & PAKET ========================
+        function getVisibleServicePlans(s) {
+            const rawPlans = Array.isArray(s.plans) && s.plans.length
+                ? s.plans
+                : [{ name: s.name, price: s.price, unit: s.unit, isStart: false }];
+            const parentName = String(s.name || '').trim().toLowerCase();
+            const filtered = rawPlans.filter(p => String(p.name || '').trim().toLowerCase() !== parentName);
+            return filtered.length ? filtered : rawPlans;
+        }
+
         function renderCatalog() {
             const grid = document.getElementById('catalogGrid');
             if (!grid) return;
@@ -1363,8 +1559,8 @@
             }
 
             grid.innerHTML = servicesData.map(s => {
-                const plans = Array.isArray(s.plans) && s.plans.length ? s.plans : [{ name: s.name, price: s.price, unit: s.unit, isStart: false }];
-                const minPrice = Math.min(...plans.map(p => Number(p.price || 0)));
+                const plans = getVisibleServicePlans(s);
+                const minPrice = plans.length ? Math.min(...plans.map(p => Number(p.price || 0))) : Number(s.price || 0);
                 return `
                     <div class="bg-white rounded-3xl p-5 border border-blue-100 shadow-sm hover:shadow-md hover:border-skydeep/50 transition flex flex-col justify-between gap-4">
                         <div>
@@ -1395,98 +1591,52 @@
             if (window.lucide) lucide.createIcons();
         }
 
-        function setPlanModalStyle(style) {
-            currentPlanModalStyle = style;
-            document.querySelectorAll('.plan-style-btn').forEach(btn => {
-                if (btn.dataset.planStyle === style) {
-                    btn.className = 'plan-style-btn px-3 py-1 rounded-full text-[11px] font-bold transition bg-skydeep text-white shadow-sm';
-                } else {
-                    btn.className = 'plan-style-btn px-3 py-1 rounded-full text-[11px] font-bold transition text-slate-600 hover:text-skydeep';
-                }
-            });
-            if (currentPlansServiceId) renderServicePlansList(currentPlansServiceId);
-        }
-
         function renderServicePlansList(serviceId) {
             const s = servicesData.find(item => item.id === serviceId);
             if (!s) return;
-            const plans = Array.isArray(s.plans) && s.plans.length ? s.plans : [{ name: s.name, price: s.price, unit: s.unit, isStart: false }];
+            const rawPlans = Array.isArray(s.plans) && s.plans.length
+                ? s.plans
+                : [{ name: s.name, price: s.price, unit: s.unit, isStart: false }];
+            const parentName = String(s.name || '').trim().toLowerCase();
+            const filteredWithIndex = rawPlans
+                .map((plan, originalIndex) => ({ plan, originalIndex }))
+                .filter(entry => String(entry.plan.name || '').trim().toLowerCase() !== parentName);
+            const displayEntries = filteredWithIndex.length
+                ? filteredWithIndex
+                : rawPlans.map((plan, originalIndex) => ({ plan, originalIndex }));
+
             const listEl = document.getElementById('plansModalList');
             if (!listEl) return;
 
-            if (currentPlanModalStyle === 'grid') {
-                listEl.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
-                listEl.innerHTML = plans.map((p, idx) => `
-                    <div class="group p-4 rounded-2xl border border-blue-100 bg-white hover:border-skydeep/60 hover:shadow-md transition flex flex-col justify-between gap-3">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-2">
-                                <span class="w-7 h-7 rounded-lg bg-skysoft text-skydeep font-bold text-xs flex items-center justify-center">${idx + 1}</span>
-                                ${p.isStart
-                                    ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pinkpale text-pinksoft border border-pink-200">✨ Mulai dari</span>`
-                                    : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-skysoft text-skydeep border border-blue-200">Tetap</span>`
-                                }
-                            </div>
-                            <div class="font-bold text-navy text-sm leading-snug">${p.name}</div>
+            listEl.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+            if (!displayEntries.length) {
+                listEl.innerHTML = `<div class="sm:col-span-2 p-6 rounded-2xl border border-blue-100 bg-slate-50 text-center text-xs text-slate-500">Belum ada sub-paket untuk layanan ini.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = displayEntries.map(({ plan: p, originalIndex }, idx) => `
+                <div class="group p-4 rounded-2xl border border-blue-100 bg-white hover:border-skydeep/60 hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <span class="w-7 h-7 rounded-lg bg-skysoft text-skydeep font-bold text-xs flex items-center justify-center">${idx + 1}</span>
+                            ${p.isStart
+                                ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pinkpale text-pinksoft border border-pink-200">✨ Mulai dari</span>`
+                                : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-skysoft text-skydeep border border-blue-200">Tetap</span>`
+                            }
                         </div>
-                        <div class="pt-3 border-t border-slate-100 flex items-end justify-between gap-2">
-                            <div class="leading-tight">
-                                <div class="text-base font-bold text-skydeep">${formatRupiah(p.price)}</div>
-                                <div class="text-[10px] font-medium text-slate-400">per ${(p.unit || s.unit).toLowerCase()}</div>
-                            </div>
-                            <button type="button" onclick="openCheckoutModal('${s.id}', ${idx})" class="btn-df btn-df-pink px-3.5 py-1.5 rounded-xl text-xs whitespace-nowrap">
-                                Pesan
-                            </button>
-                        </div>
+                        <div class="font-bold text-navy text-sm leading-snug">${p.name}</div>
                     </div>
-                `).join('');
-            } else if (currentPlanModalStyle === 'minimal') {
-                listEl.className = 'divide-y divide-slate-100 border border-slate-200/80 rounded-2xl bg-white overflow-hidden';
-                listEl.innerHTML = plans.map((p, idx) => `
-                    <div class="px-4 py-3 hover:bg-skysoft/40 transition flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <div class="flex items-center gap-2 flex-wrap">
-                                <span class="font-bold text-navy text-sm">${p.name}</span>
-                                ${p.isStart ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-pinkpale text-pinksoft">✨ Mulai</span>` : ''}
-                            </div>
-                            <div class="text-xs font-semibold text-skydeep mt-0.5">
-                                ${formatRupiah(p.price)} <span class="text-[10px] text-slate-400 font-normal">/ ${(p.unit || s.unit).toLowerCase()}</span>
-                            </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-end justify-between gap-2">
+                        <div class="leading-tight">
+                            <div class="text-base font-bold text-skydeep">${formatRupiah(p.price)}</div>
+                            <div class="text-[10px] font-medium text-slate-400">per ${(p.unit || s.unit).toLowerCase()}</div>
                         </div>
-                        <button type="button" onclick="openCheckoutModal('${s.id}', ${idx})" class="btn-df btn-df-soft px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap shrink-0">
-                            Pilih
+                        <button type="button" onclick="openCheckoutModal('${s.id}', ${originalIndex})" class="btn-df btn-df-pink px-3.5 py-1.5 rounded-xl text-xs whitespace-nowrap">
+                            Pesan
                         </button>
                     </div>
-                `).join('');
-            } else {
-                listEl.className = 'space-y-2.5';
-                listEl.innerHTML = plans.map((p, idx) => `
-                    <div class="group p-3.5 sm:p-4 rounded-2xl border border-blue-100 bg-white hover:border-skydeep/60 hover:bg-skysoft/40 hover:shadow-md transition flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-10 h-10 rounded-xl bg-skysoft group-hover:bg-skydeep group-hover:text-white text-skydeep flex items-center justify-center shrink-0 transition font-bold text-xs">
-                                ${idx + 1}
-                            </div>
-                            <div class="min-w-0">
-                                <div class="font-bold text-navy text-sm leading-snug truncate">${p.name}</div>
-                                <div class="mt-0.5 flex items-center gap-1.5">
-                                    ${p.isStart
-                                        ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pinkpale text-pinksoft border border-pink-200">✨ Mulai dari</span>`
-                                        : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-skysoft text-skydeep border border-blue-200">Paket Tetap</span>`
-                                    }
-                                </div>
-                            </div>
-                        </div>
-                        <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
-                            <div class="text-left sm:text-right leading-tight">
-                                <div class="text-sm sm:text-base font-bold text-navy">${formatRupiah(p.price)}</div>
-                                <div class="text-[10px] font-medium text-slate-400">per ${(p.unit || s.unit).toLowerCase()}</div>
-                            </div>
-                            <button type="button" onclick="openCheckoutModal('${s.id}', ${idx})" class="btn-df btn-df-primary px-4 py-2 rounded-full text-xs whitespace-nowrap">
-                                Pesan <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                            </button>
-                        </div>
-                    </div>
-                `).join('');
-            }
+                </div>
+            `).join('');
             if (window.lucide) lucide.createIcons();
         }
 
@@ -1494,20 +1644,25 @@
             const s = servicesData.find(item => item.id === serviceId);
             if (!s) return;
             currentPlansServiceId = serviceId;
-            document.getElementById('plansModalTitle').textContent = s.name;
+
+            const titleEl = document.getElementById('plansModalTitle');
             const iconEl = document.getElementById('plansModalIcon');
+            if (titleEl) titleEl.textContent = s.name;
             if (iconEl) iconEl.setAttribute('data-lucide', s.icon || 'layout-grid');
 
             renderServicePlansList(serviceId);
 
             const modal = document.getElementById('servicePlansModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            syncBodyScrollLock();
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                syncBodyScrollLock();
+            }
             if (window.lucide) lucide.createIcons();
         }
 
         function closeServicePlansModal() {
+            currentPlansServiceId = null;
             const modal = document.getElementById('servicePlansModal');
             if (modal) {
                 modal.classList.add('hidden');
@@ -1516,19 +1671,21 @@
             }
         }
 
-        // ======================== PUBLIC: CHECKOUT ========================
-        function openCheckoutModal(serviceId, planIndex = null) {
+        let activeCheckoutItem = null;
+
+        function openCheckoutModal(serviceId, planIndex = 0) {
             const s = servicesData.find(item => item.id === serviceId);
             if (!s) return;
+            const rawPlans = Array.isArray(s.plans) && s.plans.length
+                ? s.plans
+                : [{ name: s.name, price: s.price, unit: s.unit, isStart: false }];
+            const plan = rawPlans[planIndex] || rawPlans[0];
 
-            const plans = Array.isArray(s.plans) && s.plans.length ? s.plans : [{ name: s.name, price: s.price, unit: s.unit, isStart: false }];
-            const chosenPlan = (planIndex !== null && plans[planIndex]) ? plans[planIndex] : plans[0];
-
-            selectedService = {
-                id: s.id,
-                name: chosenPlan.name !== s.name ? `${s.name} - ${chosenPlan.name}` : s.name,
-                price: Number(chosenPlan.price || s.price || 0),
-                unit: chosenPlan.unit || s.unit || 'Halaman'
+            activeCheckoutItem = {
+                serviceId: s.id,
+                serviceName: `${s.name} - ${plan.name}`,
+                unitPrice: Number(plan.price || s.price || 0),
+                unit: plan.unit || s.unit || 'Halaman'
             };
 
             closeServicePlansModal();
@@ -1537,29 +1694,22 @@
             const rateEl = document.getElementById('modalServiceRate');
             const unitEl = document.getElementById('coUnit');
             const qtyEl = document.getElementById('coQty');
+            const inrushEl = document.getElementById('coInrush');
+            const agreeEl = document.getElementById('coAgreeSnk');
             const errEl = document.getElementById('coError');
 
-            if (titleEl) titleEl.textContent = selectedService.name;
-            if (rateEl) rateEl.textContent = `${formatRupiah(selectedService.price)} / ${selectedService.unit.toLowerCase()}`;
-            if (unitEl) unitEl.value = selectedService.unit;
+            if (titleEl) titleEl.textContent = activeCheckoutItem.serviceName;
+            if (rateEl) rateEl.textContent = `${formatRupiah(activeCheckoutItem.unitPrice)} / ${activeCheckoutItem.unit}`;
+            if (unitEl) unitEl.value = activeCheckoutItem.unit;
             if (qtyEl) qtyEl.value = 1;
+            if (inrushEl) { inrushEl.checked = false; inrushEl.disabled = false; }
+            if (agreeEl) agreeEl.checked = false;
             if (errEl) errEl.classList.add('hidden');
 
-            const deadlineInput = document.getElementById('coDeadline');
-            if (deadlineInput) {
-                const d = new Date(Date.now() + 48 * 60 * 60 * 1000);
-                const pad = n => String(n).padStart(2, '0');
-                deadlineInput.value = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-            }
+            const badge = document.getElementById('autoInrushBadge');
+            if (badge) badge.classList.add('hidden');
 
-            const inrushEl = document.getElementById('coInrush');
-            if (inrushEl) {
-                inrushEl.checked = false;
-                inrushEl.disabled = false;
-            }
-            const badgeEl = document.getElementById('autoInrushBadge');
-            if (badgeEl) badgeEl.classList.add('hidden');
-
+            updateSettingsLabels();
             updateCheckoutTotal();
 
             const modal = document.getElementById('checkoutModal');
@@ -1567,8 +1717,8 @@
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
                 syncBodyScrollLock();
-                if (window.lucide) lucide.createIcons();
             }
+            if (window.lucide) lucide.createIcons();
         }
 
         function closeCheckoutModal() {
@@ -1581,56 +1731,57 @@
         }
 
         function checkAutoInrush() {
-            const deadlineInput = document.getElementById('coDeadline');
+            const dlEl = document.getElementById('coDeadline');
             const inrushEl = document.getElementById('coInrush');
-            const badgeEl = document.getElementById('autoInrushBadge');
-            if (!deadlineInput || !inrushEl || !deadlineInput.value) return;
+            const badge = document.getElementById('autoInrushBadge');
+            const hint = document.getElementById('coDeadlineHint');
+            if (!dlEl || !inrushEl || !dlEl.value) return;
 
-            const chosen = new Date(deadlineInput.value).getTime();
-            const diffHours = (chosen - Date.now()) / (1000 * 60 * 60);
+            const deadlineMs = new Date(dlEl.value).getTime();
+            const diffHours = (deadlineMs - Date.now()) / (1000 * 60 * 60);
 
-            if (diffHours > 0 && diffHours < 24) {
+            if (diffHours < 24) {
                 inrushEl.checked = true;
                 inrushEl.disabled = true;
-                if (badgeEl) badgeEl.classList.remove('hidden');
+                if (badge) badge.classList.remove('hidden');
+                if (hint) hint.textContent = 'Deadline < 24 jam: Inrush Order otomatis aktif!';
             } else {
                 inrushEl.disabled = false;
-                if (badgeEl) badgeEl.classList.add('hidden');
+                if (badge) badge.classList.add('hidden');
+                if (hint) hint.textContent = 'Pilih tanggal & jam maksimal pengumpulan tugas.';
             }
             updateCheckoutTotal();
         }
 
         function updateCheckoutTotal() {
-            if (!selectedService) return;
+            const display = document.getElementById('coTotalDisplay');
+            if (!display || !activeCheckoutItem) return;
             const qty = Math.max(1, Number(document.getElementById('coQty')?.value || 1));
             const isInrush = !!document.getElementById('coInrush')?.checked;
-            const total = (selectedService.price * qty) + (isInrush ? INRUSH_FEE : 0);
-            const totalEl = document.getElementById('coTotalDisplay');
-            if (totalEl) totalEl.textContent = formatRupiah(total);
+            const total = (activeCheckoutItem.unitPrice * qty) + (isInrush ? INRUSH_FEE : 0);
+            display.textContent = formatRupiah(total);
         }
 
         async function handleCheckoutSubmit(e) {
             e.preventDefault();
-            if (!selectedService) return;
-
             const errEl = document.getElementById('coError');
-            const agree = document.getElementById('coAgreeSnk')?.checked;
-            if (!agree) {
+            if (!document.getElementById('coAgreeSnk')?.checked) {
                 if (errEl) {
                     errEl.textContent = 'Mohon centang persetujuan Syarat & Ketentuan terlebih dahulu.';
                     errEl.classList.remove('hidden');
                 }
                 return;
             }
+            if (!activeCheckoutItem) return;
             if (errEl) errEl.classList.add('hidden');
 
             const name = document.getElementById('coName').value.trim();
-            const deadlineRaw = document.getElementById('coDeadline').value;
+            const deadline = document.getElementById('coDeadline').value;
             const qty = Math.max(1, Number(document.getElementById('coQty').value || 1));
             const unit = document.getElementById('coUnit').value;
             const isInrush = !!document.getElementById('coInrush').checked;
             const notes = document.getElementById('coNotes').value.trim();
-            const totalPrice = (selectedService.price * qty) + (isInrush ? INRUSH_FEE : 0);
+            const totalPrice = (activeCheckoutItem.unitPrice * qty) + (isInrush ? INRUSH_FEE : 0);
 
             const docId = 'DF-' + Date.now().toString().slice(-6);
             const orderId = '#' + docId;
@@ -1639,13 +1790,13 @@
                 name,
                 contactPlatform: 'WA',
                 contactValue: '',
-                serviceName: selectedService.name,
+                serviceName: activeCheckoutItem.serviceName,
                 qty,
                 unit,
-                unitPrice: selectedService.price,
+                unitPrice: activeCheckoutItem.unitPrice,
                 isInrush,
                 totalPrice,
-                deadline: deadlineRaw.replace('T', ' '),
+                deadline: deadline.replace('T', ' '),
                 status: 'Antre',
                 progress: 0,
                 admin: adminTeam[0] || '',
@@ -1657,135 +1808,68 @@
             orders.push(newOrder);
             await window.fbSync.saveDoc('orders', docId, newOrder);
 
-            closeCheckoutModal();
-            showToast(`Order ${orderId} berhasil dibuat! Mengarahkan ke WhatsApp...`);
+            const waText = `Halo Admin Diksi Friends! Saya mau order:%0A` +
+                `ID Order: ${orderId}%0A` +
+                `Nama: ${encodeURIComponent(name)}%0A` +
+                `Layanan: ${encodeURIComponent(activeCheckoutItem.serviceName)}%0A` +
+                `Jumlah: ${qty} ${encodeURIComponent(unit)}%0A` +
+                `Deadline: ${encodeURIComponent(deadline.replace('T', ' '))}%0A` +
+                `Inrush: ${isInrush ? 'Ya (+' + formatRupiah(INRUSH_FEE) + ')' : 'Tidak'}%0A` +
+                `Estimasi: ${formatRupiah(totalPrice)}%0A` +
+                `Catatan: ${encodeURIComponent(notes || '-')}`;
 
-            const waText = encodeURIComponent(
-                `Halo Diksi Friends! Saya mau pesan:\n` +
-                `ID Order: ${orderId}\n` +
-                `Nama: ${name}\n` +
-                `Layanan: ${selectedService.name}\n` +
-                `Jumlah: ${qty} ${unit}\n` +
-                `Deadline: ${deadlineRaw.replace('T', ' ')}\n` +
-                `Inrush: ${isInrush ? 'Ya (+Rp15.000)' : 'Tidak'}\n` +
-                `Estimasi: ${formatRupiah(totalPrice)}\n` +
-                `Catatan: ${notes || '-'}`
-            );
+            closeCheckoutModal();
+            e.target.reset();
+            showToast(`Pesanan ${orderId} dibuat! Mengarahkan ke WhatsApp...`);
             window.open(`https://wa.me/${ADMIN_WA_NUMBER}?text=${waText}`, '_blank');
-            window.refreshAllViews();
         }
 
         // ======================== PUBLIC: LACAK PROGRESS ========================
-        function quickTrack(orderId) {
+        function quickTrack(id) {
             const inp = document.getElementById('trackInput');
-            if (inp) inp.value = orderId;
-            renderTrackResult(orderId);
+            if (inp) inp.value = id;
+            handleTrackSearch({ preventDefault: () => {} });
         }
 
         function handleTrackSearch(e) {
             e.preventDefault();
-            const q = document.getElementById('trackInput').value.trim();
-            renderTrackResult(q);
-        }
+            const q = (document.getElementById('trackInput')?.value || '').trim().toUpperCase();
+            const resultEl = document.getElementById('trackResult');
+            if (!resultEl) return;
 
-        function renderTrackResult(queryId) {
-            const box = document.getElementById('trackResult');
-            if (!box) return;
-            const norm = queryId.trim().toUpperCase().replace(/^#?/, '#');
-            const found = orders.find(o => String(o.id || '').toUpperCase() === norm || String(o.id || '').toUpperCase() === queryId.trim().toUpperCase());
+            const normalized = q.startsWith('#') ? q : '#' + q;
+            const found = orders.find(o => String(o.id || '').toUpperCase() === normalized || String(o.id || '').toUpperCase() === q);
 
             if (!found) {
-                box.innerHTML = `<div class="bg-white rounded-3xl p-6 border border-rose-100 text-center text-sm text-rose-500 font-semibold">ID Order <strong>${queryId}</strong> tidak ditemukan. Pastikan penulisannya lengkap yaa!</div>`;
+                resultEl.innerHTML = `<div class="bg-white rounded-3xl p-6 border border-rose-100 text-center text-sm text-rose-600 font-semibold">ID Order "${q}" tidak ditemukan. Pastikan ID Order sudah benar.</div>`;
                 return;
             }
 
-            box.innerHTML = `
+            resultEl.innerHTML = `
                 <div class="bg-white rounded-3xl p-6 border border-blue-100 shadow-sm space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                    <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b border-slate-100">
                         <div>
-                            <span class="text-xs font-bold text-skydeep">${found.id}</span>
-                            <h3 class="text-lg font-bold text-navy">${maskName(found.name)}</h3>
-                            <p class="text-xs text-slate-500">${found.serviceName} (${found.qty} ${found.unit})</p>
+                            <div class="text-xs font-bold text-skydeep">${found.id}</div>
+                            <h3 class="text-lg font-bold text-navy">${found.serviceName}</h3>
+                            <p class="text-xs text-slate-500">Pemesan: <strong>${maskName(found.name)}</strong> • ${found.qty} ${found.unit}</p>
                         </div>
                         <span class="px-3 py-1 rounded-full text-xs font-bold border ${getStatusBadgeClass(found.status)}">${found.status}</span>
                     </div>
                     <div class="space-y-1.5">
                         <div class="flex justify-between text-xs font-bold">
-                            <span class="text-slate-500">Progress Pengerjaan</span>
+                            <span class="text-slate-600">Progress Pengerjaan</span>
                             <span class="text-skydeep">${found.progress || 0}%</span>
                         </div>
                         <div class="w-full h-3 rounded-full bg-slate-100 overflow-hidden">
-                            <div class="h-full rounded-full bg-gradient-to-r from-skydeep to-pinksoft transition-all" style="width:${found.progress || 0}%"></div>
+                            <div class="h-full bg-gradient-to-r from-skydeep to-pinksoft transition-all" style="width: ${found.progress || 0}%"></div>
                         </div>
                     </div>
-                    <div class="grid grid-cols-2 gap-3 text-xs pt-1">
-                        <div class="p-3 rounded-2xl bg-skysoft">
-                            <div class="text-slate-500">Deadline</div>
-                            <div class="font-bold text-navy mt-0.5">${found.deadline || '-'}</div>
-                        </div>
-                        <div class="p-3 rounded-2xl bg-pinkpale">
-                            <div class="text-slate-500">Admin Penanggung Jawab</div>
-                            <div class="font-bold text-navy mt-0.5">${found.admin || '-'}</div>
-                        </div>
+                    <div class="grid grid-cols-2 gap-3 text-xs bg-skysoft/60 p-3.5 rounded-2xl border border-blue-100">
+                        <div><span class="text-slate-500 block">Deadline</span><strong class="text-navy">${found.deadline || '-'}</strong></div>
+                        <div><span class="text-slate-500 block">Admin</span><strong class="text-navy">${found.admin || '-'}</strong></div>
                     </div>
                 </div>
             `;
-        }
-
-        // ======================== PUBLIC & ADMIN: REVIEWS ========================
-        function renderStarPicker(selectedRating = 5) {
-            const container = document.getElementById('starPicker');
-            const hiddenInput = document.getElementById('revRating');
-            if (hiddenInput) hiddenInput.value = selectedRating;
-            if (!container) return;
-
-            container.innerHTML = [1, 2, 3, 4, 5].map(num => `
-                <button type="button" onclick="renderStarPicker(${num})" class="p-1 transition hover:scale-110" title="${num} Bintang">
-                    <i data-lucide="star" class="w-6 h-6 ${num <= selectedRating ? 'text-amber-400 fill-amber-400' : 'text-slate-300'}"></i>
-                </button>
-            `).join('');
-            if (window.lucide) lucide.createIcons();
-        }
-
-        function renderPublicReviews() {
-            const list = document.getElementById('publicReviewsList');
-            const avgEl = document.getElementById('avgRatingDisplay');
-            const totalEl = document.getElementById('totalReviewsDisplay');
-            if (!list) return;
-
-            const total = reviews.length;
-            const avg = total ? (reviews.reduce((s, r) => s + Number(r.rating || 5), 0) / total).toFixed(1) : '0.0';
-            if (avgEl) avgEl.textContent = avg;
-            if (totalEl) totalEl.textContent = `Dari ${total} ulasan pelanggan`;
-
-            if (!total) {
-                list.innerHTML = `<div class="bg-white rounded-3xl p-6 border border-blue-100 text-center text-sm text-slate-400">Belum ada ulasan. Jadilah yang pertama!</div>`;
-                return;
-            }
-
-            list.innerHTML = reviews.map(r => `
-                <div class="bg-white rounded-3xl p-5 border border-blue-100 shadow-sm space-y-2.5">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <div class="font-bold text-navy text-sm">${maskName(r.name)}</div>
-                            <div class="text-[11px] text-skydeep font-semibold">${r.service}</div>
-                        </div>
-                        <div class="flex items-center gap-0.5 text-amber-400">
-                            ${Array.from({ length: 5 }, (_, i) => `<i data-lucide="star" class="w-3.5 h-3.5 ${i < r.rating ? 'fill-amber-400 text-amber-400' : 'text-slate-200'}"></i>`).join('')}
-                        </div>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">"${r.comment}"</p>
-                    ${r.reply ? `
-                        <div class="p-3 rounded-2xl bg-skysoft border border-blue-100 text-xs">
-                            <div class="font-bold text-skydeep flex items-center gap-1 mb-0.5">
-                                <i data-lucide="corner-down-right" class="w-3.5 h-3.5"></i> Balasan Admin Diksi Friends
-                            </div>
-                            <p class="text-slate-600">${r.reply}</p>
-                        </div>
-                    ` : ''}
-                </div>
-            `).join('');
-            if (window.lucide) lucide.createIcons();
         }
 
         async function handleAddReview(e) {
@@ -1842,7 +1926,7 @@
                 renderAdmin();
                 showToast('Selamat datang di Dashboard Admin!');
             } else {
-                errEl.textContent = 'Username atau password salah! (Default: admin / admin123)';
+                errEl.textContent = 'Username atau password salah!';
                 errEl.classList.remove('hidden');
             }
         }
@@ -2603,8 +2687,8 @@
             const catList = document.getElementById('adminCatalogList');
             if (catList) {
                 catList.innerHTML = servicesData.length ? servicesData.map(s => {
-                    const plans = Array.isArray(s.plans) && s.plans.length ? s.plans : [{ name: s.name, price: s.price, unit: s.unit, isStart: false }];
-                    const minPrice = Math.min(...plans.map(p => Number(p.price || 0)));
+                    const plans = getVisibleServicePlans(s);
+                    const minPrice = plans.length ? Math.min(...plans.map(p => Number(p.price || 0))) : Number(s.price || 0);
                     return `
                         <div class="p-4 rounded-2xl border border-blue-100 bg-white hover:border-skydeep/50 transition flex flex-col justify-between gap-3 h-full">
                             <div class="space-y-2">
@@ -2697,9 +2781,72 @@
             if (window.lucide) lucide.createIcons();
         }
 
+        // ======================== PUBLIC: REVIEWS & STAR PICKER ========================
+        function renderStarPicker(rating = 5) {
+            const container = document.getElementById('starPicker');
+            const input = document.getElementById('revRating');
+            if (input) input.value = rating;
+            if (!container) return;
+
+            container.innerHTML = [1, 2, 3, 4, 5].map(num => `
+                <button type="button" onclick="renderStarPicker(${num})" class="p-1 transition hover:scale-110" aria-label="Beri ${num} bintang">
+                    <i data-lucide="star" class="w-5 h-5 ${num <= rating ? 'text-amber-400 fill-amber-400' : 'text-slate-300'}"></i>
+                </button>
+            `).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function renderPublicReviews() {
+            const listEl = document.getElementById('publicReviewsList');
+            const avgEl = document.getElementById('avgRatingDisplay');
+            const totalEl = document.getElementById('totalReviewsDisplay');
+            if (!listEl) return;
+
+            const total = reviews.length;
+            const avg = total
+                ? (reviews.reduce((sum, r) => sum + Number(r.rating || 5), 0) / total).toFixed(1)
+                : '5.0';
+
+            if (avgEl) avgEl.textContent = avg;
+            if (totalEl) totalEl.textContent = `Dari ${total} ulasan pelanggan`;
+
+            if (!total) {
+                listEl.innerHTML = `<div class="bg-white rounded-3xl p-8 border border-blue-100 text-center text-sm text-slate-400">Belum ada ulasan. Jadilah yang pertama memberikan ulasan!</div>`;
+                return;
+            }
+
+            listEl.innerHTML = reviews.map(r => {
+                const stars = Math.max(1, Math.min(5, Number(r.rating || 5)));
+                return `
+                    <div class="bg-white rounded-3xl p-5 border border-blue-100 shadow-sm space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <div class="font-bold text-navy text-sm">${maskName(r.name)}</div>
+                                <div class="text-[11px] font-semibold text-skydeep">${r.service || '-'}</div>
+                            </div>
+                            <div class="flex items-center gap-0.5 text-amber-400">
+                                ${Array.from({ length: stars }).map(() => `<i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>`).join('')}
+                            </div>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">"${r.comment || ''}"</p>
+                        ${r.reply ? `
+                            <div class="mt-2 p-3 rounded-2xl bg-skysoft border border-blue-100 text-xs">
+                                <div class="font-bold text-skydeep mb-0.5 flex items-center gap-1"><i data-lucide="corner-down-right" class="w-3.5 h-3.5"></i> Balasan Admin</div>
+                                <div class="text-slate-600">${r.reply}</div>
+                            </div>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+
+            if (window.lucide) lucide.createIcons();
+        }
+
         // ======================== INIT ========================
         window.onload = function () {
             applyTheme('light');
+            updateSettingsLabels();
             renderCatalog();
             renderStarPicker(5);
             renderPublicReviews();
