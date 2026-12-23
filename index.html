@@ -812,56 +812,17 @@
 
                         <!-- SECTION: ORDERS -->
                         <div id="adm-sec-orders" class="adm-section hidden space-y-5">
-                            <!-- Form Tambah Orderan Manual -->
-                            <div class="bg-white rounded-3xl p-5 border border-blue-100 shadow-sm space-y-3">
-                                <div class="flex items-center justify-between">
-                                    <h3 class="font-bold text-navy flex items-center gap-2 text-sm sm:text-base">
-                                        <i data-lucide="plus-circle" class="w-4 h-4 text-skydeep"></i> Tambah Orderan Manual
-                                    </h3>
-                                    <span class="text-[10px] font-semibold text-slate-400">Untuk order dari WA / offline</span>
-                                </div>
-                                <form onsubmit="handleAddManualOrder(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-                                    <input type="text" id="manName" placeholder="Nama Customer" class="px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep" required>
-                                    <div class="flex gap-1.5">
-                                        <select id="manContactPlatform" class="px-2 py-2 rounded-xl border border-slate-200 bg-white font-semibold text-navy">
-                                            <option value="WA">WA</option>
-                                            <option value="IG">IG</option>
-                                            <option value="TikTok">TikTok</option>
-                                            <option value="X">X</option>
-                                        </select>
-                                        <input type="text" id="manContactValue" placeholder="Kontak (opsional)" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep">
-                                    </div>
-                                    <input type="text" id="manService" placeholder="Layanan (misal: Makalah)" class="px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep" required>
-                                    <div class="flex gap-1.5">
-                                        <input type="number" id="manQty" value="1" min="1" placeholder="Jml" class="w-16 px-2.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep" required>
-                                        <select id="manUnit" class="flex-1 px-2 py-2 rounded-xl border border-slate-200 bg-white font-semibold text-navy">
-                                            <option value="Halaman">Halaman</option>
-                                            <option value="Soal">Soal</option>
-                                            <option value="Slide">Slide</option>
-                                        </select>
-                                    </div>
-                                    <input type="text" inputmode="numeric" id="manPrice" placeholder="Total Harga (Rp)" class="px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep" required>
-                                    <input type="date" id="manDeadline" class="px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep" required>
-                                    <select id="manAdmin" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold text-navy"></select>
-                                    <input type="text" id="manNotes" placeholder="Catatan singkat (opsional)" class="px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep">
-                                    <div class="sm:col-span-2 lg:col-span-4 flex items-center justify-end gap-3 pt-1">
-                                        <label class="flex items-center gap-1.5 text-[11px] font-bold text-rose-600 cursor-pointer whitespace-nowrap">
-                                            <input type="checkbox" id="manInrush" class="w-3.5 h-3.5 accent-rose-600 rounded">
-                                            <span>Inrush (&lt; 1x24 jam)</span>
-                                        </label>
-                                        <button type="submit" class="py-2 px-5 rounded-xl bg-skydeep hover:bg-blue-700 text-white font-bold transition whitespace-nowrap">
-                                            + Simpan Order
-                                        </button>
-                                    </div>
-                                </form>
-                            </div>
-
                             <div class="bg-white rounded-3xl border border-blue-100 shadow-sm overflow-hidden">
                                 <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
                                     <h3 class="font-bold text-navy flex items-center gap-2">
                                         <i data-lucide="table" class="w-4 h-4 text-skydeep"></i> Kelola Daftar Orderan
                                     </h3>
-                                    <span id="activeFilterBadge" class="text-[11px] font-bold bg-skysoft text-skydeep px-3 py-1 rounded-full">Semua Order</span>
+                                    <div class="flex items-center gap-2">
+                                        <span id="activeFilterBadge" class="text-[11px] font-bold bg-skysoft text-skydeep px-3 py-1 rounded-full">Semua Order</span>
+                                        <button type="button" onclick="openAddOrderModal()" class="btn-df btn-df-primary px-4 py-2 rounded-full text-[11px] whitespace-nowrap">
+                                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Orderan
+                                        </button>
+                                    </div>
                                 </div>
                                 <div class="overflow-x-auto custom-scroll">
                                     <table class="w-full text-left border-collapse text-xs">
@@ -873,7 +834,7 @@
                                                 <th class="py-3 px-4">Deadline</th>
                                                 <th class="py-3 px-4">Admin</th>
                                                 <th class="py-3 px-4">Status</th>
-                                                <th class="py-3 px-4">Progress</th>
+                                                <th class="py-3 px-4">Progress %</th>
                                                 <th class="py-3 px-4 text-right">Aksi</th>
                                             </tr>
                                         </thead>
@@ -883,55 +844,26 @@
                             </div>
                         </div>
 
-                        <!-- SECTION: CALENDAR -->
-                        <div id="adm-sec-calendar" class="adm-section hidden">
-                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm flex flex-col justify-between">
-                                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                                    <h3 class="font-bold text-navy flex items-center gap-2">
-                                        <i data-lucide="calendar-days" class="w-4 h-4 text-pinksoft"></i> Kalender Deadline
-                                    </h3>
-                                    <div class="flex items-center gap-2">
-                                        <button onclick="changeCalendarMonth(-1)" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
-                                        <span id="calMonthLabel" class="text-xs font-bold text-navy min-w-[110px] text-center"></span>
-                                        <button onclick="changeCalendarMonth(1)" class="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
-                                    </div>
-                                </div>
-                                <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-slate-400 mb-2">
-                                    <div>Min</div><div>Sen</div><div>Sel</div><div>Rab</div><div>Kam</div><div>Jum</div><div>Sab</div>
-                                </div>
-                                <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
-
-                                <div id="dailyRecapBox" class="mt-4 p-3.5 rounded-2xl bg-skysoft text-xs flex flex-wrap items-center justify-between gap-2">
-                                    <span id="dailyRecapText" class="font-semibold text-navy">Pilih tanggal untuk melihat rekap harian.</span>
-                                    <button onclick="clearDateFilter()" id="btnClearDate" class="hidden text-skydeep font-bold underline">Tampilkan Semua</button>
-                                </div>
-                            </div>
-                        </div>
-
                         <!-- SECTION: KELOLA KATALOG -->
                         <div id="adm-sec-catalog" class="adm-section hidden space-y-5">
-                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm flex flex-wrap items-center justify-between gap-3">
-                                <div>
-                                    <h3 class="font-bold text-navy text-lg flex items-center gap-2">
-                                        <i data-lucide="layout-grid" class="w-5 h-5 text-pinksoft"></i> Kelola Katalog
-                                    </h3>
-                                    <p class="text-xs text-slate-500 mt-0.5">Klik kartu layanan untuk mengelola paket, atau klik <strong>+ Tambah Layanan</strong> untuk membuat produk baru.</p>
+                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div>
+                                        <h3 class="font-bold text-navy flex items-center gap-2 text-sm sm:text-base">
+                                            <i data-lucide="layout-grid" class="w-4 h-4 text-skydeep"></i> Kelola Katalog Layanan
+                                        </h3>
+                                        <p class="text-[11px] text-slate-500 mt-0.5">Tambahkan layanan baru atau kelola paket & harga di setiap layanan.</p>
+                                    </div>
+                                    <button type="button" onclick="openAddServiceModal()" class="btn-df btn-df-pink px-4 py-2 rounded-full text-xs whitespace-nowrap">
+                                        <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Layanan
+                                    </button>
                                 </div>
-                                <button type="button" onclick="openAddServiceModal()" class="btn-df btn-df-pink px-5 py-2.5 rounded-full text-xs whitespace-nowrap">
-                                    <i data-lucide="plus" class="w-4 h-4"></i> Tambah Layanan
-                                </button>
-                            </div>
-
-                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm space-y-3">
-                                <h3 class="font-bold text-navy flex items-center gap-2 text-sm sm:text-base">
-                                    <i data-lucide="package" class="w-4 h-4 text-skydeep"></i> Daftar Layanan & Paket (Plan)
-                                </h3>
-                                <div id="adminCatalogList" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"></div>
+                                <div id="adminCatalogList" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4"></div>
                             </div>
                         </div>
 
                         <!-- SECTION: DAFTAR CUSTOMER -->
-                        <div id="adm-sec-customers" class="adm-section hidden">
+                        <div id="adm-sec-customers" class="adm-section hidden space-y-5">
                             <div class="bg-white rounded-3xl border border-blue-100 shadow-sm overflow-hidden">
                                 <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
                                     <h3 class="font-bold text-navy flex items-center gap-2">
@@ -939,7 +871,7 @@
                                     </h3>
                                     <div class="flex items-center gap-2">
                                         <span id="customerCountBadge" class="text-[11px] font-bold bg-skysoft text-skydeep px-3 py-1 rounded-full">0 Customer</span>
-                                        <button type="button" onclick="openAddCustomerModal()" class="px-3.5 py-1.5 rounded-full bg-skydeep hover:bg-blue-700 text-white text-[11px] font-bold flex items-center gap-1 transition">
+                                        <button type="button" onclick="openAddCustomerModal()" class="btn-df btn-df-primary px-4 py-2 rounded-full text-[11px] whitespace-nowrap">
                                             <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> Tambah Customer
                                         </button>
                                     </div>
@@ -949,7 +881,7 @@
                                         <thead>
                                             <tr class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-100">
                                                 <th class="py-3 px-4">Nama Customer</th>
-                                                <th class="py-3 px-4">Kontak (Opsional)</th>
+                                                <th class="py-3 px-4">Kontak</th>
                                                 <th class="py-3 px-4">Jumlah Order</th>
                                                 <th class="py-3 px-4">Total Belanja</th>
                                                 <th class="py-3 px-4">Deadline Terakhir</th>
@@ -960,6 +892,93 @@
                                         <tbody id="adminCustomerTableBody" class="divide-y divide-slate-100"></tbody>
                                     </table>
                                 </div>
+                            </div>
+                        </div>
+
+                        <!-- SECTION: KALENDER DEADLINE -->
+                        <div id="adm-sec-calendar" class="adm-section hidden space-y-5">
+                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm space-y-4">
+                                <div class="flex items-center justify-between gap-2">
+                                    <button type="button" onclick="calDate.setMonth(calDate.getMonth()-1); renderCalendar();" class="w-9 h-9 rounded-xl bg-skysoft hover:bg-blue-100 text-skydeep flex items-center justify-center transition">
+                                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                    </button>
+                                    <h3 id="calendarMonthLabel" class="font-bold text-navy text-base">Desember 2026</h3>
+                                    <button type="button" onclick="calDate.setMonth(calDate.getMonth()+1); renderCalendar();" class="w-9 h-9 rounded-xl bg-skysoft hover:bg-blue-100 text-skydeep flex items-center justify-center transition">
+                                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                    </button>
+                                </div>
+                                <div class="grid grid-cols-7 gap-1.5 text-center text-[10px] font-bold text-slate-400">
+                                    <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+                                </div>
+                                <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+                            </div>
+                        </div>
+
+                        <!-- SECTION: UANG KAS (20%) -->
+                        <div id="adm-sec-kas" class="adm-section hidden space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                                <div class="bg-white rounded-3xl p-4 sm:p-5 border border-blue-100 shadow-sm">
+                                    <div class="text-[11px] font-semibold text-slate-500">Total Masuk</div>
+                                    <div id="kasTotalIn" class="text-xl font-bold text-emerald-600 mt-1">Rp0</div>
+                                </div>
+                                <div class="bg-white rounded-3xl p-4 sm:p-5 border border-blue-100 shadow-sm">
+                                    <div class="text-[11px] font-semibold text-slate-500">Total Keluar</div>
+                                    <div id="kasTotalOut" class="text-xl font-bold text-rose-600 mt-1">Rp0</div>
+                                </div>
+                                <div class="bg-white rounded-3xl p-4 sm:p-5 border border-blue-100 shadow-sm">
+                                    <div class="text-[11px] font-semibold text-slate-500">Saldo Akhir</div>
+                                    <div id="kasSaldoAkhir" class="text-xl font-bold text-navy mt-1">Rp0</div>
+                                </div>
+                            </div>
+                            <div class="bg-white rounded-3xl p-5 border border-blue-100 shadow-sm space-y-4">
+                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                    <div class="flex flex-wrap items-center gap-1.5">
+                                        <button type="button" id="kasBtnAll" onclick="setKasPeriod('all')" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-skydeep text-white transition">Semua</button>
+                                        <button type="button" id="kasBtnDaily" onclick="setKasPeriod('daily')" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-skysoft transition">Harian</button>
+                                        <button type="button" id="kasBtnMonthly" onclick="setKasPeriod('monthly')" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-skysoft transition">Bulanan</button>
+                                        <input type="date" id="kasFilterDate" onchange="renderKas()" class="hidden px-2.5 py-1 rounded-full border border-slate-200 text-[11px]">
+                                        <input type="month" id="kasFilterMonth" onchange="renderKas()" class="hidden px-2.5 py-1 rounded-full border border-slate-200 text-[11px]">
+                                    </div>
+                                    <button type="button" onclick="syncCompletedOrdersToKas()" class="btn-df btn-df-soft px-3.5 py-1.5 rounded-full text-[11px]">
+                                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Catat Order Selesai
+                                    </button>
+                                </div>
+                                <form onsubmit="handleAddKas(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2 text-xs">
+                                    <select id="kasType" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold">
+                                        <option value="in">Masuk (+)</option>
+                                        <option value="out">Keluar (-)</option>
+                                    </select>
+                                    <input type="text" id="kasDesc" placeholder="Keterangan transaksi..." class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-200" required>
+                                    <div class="flex gap-1.5">
+                                        <input type="text" inputmode="numeric" id="kasAmount" placeholder="Nominal" class="w-full px-3 py-2 rounded-xl border border-slate-200" required>
+                                        <button type="submit" class="px-4 py-2 rounded-xl bg-skydeep hover:bg-blue-700 text-white font-bold">+</button>
+                                    </div>
+                                </form>
+                                <div id="kasPeriodLabel" class="text-[11px] font-semibold text-slate-400">Menampilkan semua transaksi</div>
+                                <div class="overflow-x-auto custom-scroll">
+                                    <table class="w-full text-left border-collapse text-xs">
+                                        <thead>
+                                            <tr class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-100">
+                                                <th class="py-3 px-4">Tanggal</th>
+                                                <th class="py-3 px-4">Tipe</th>
+                                                <th class="py-3 px-4">Keterangan</th>
+                                                <th class="py-3 px-4 text-right">Nominal</th>
+                                                <th class="py-3 px-4 text-right">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="kasTableBody" class="divide-y divide-slate-100"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SECTION: KELOLA ULASAN -->
+                        <div id="adm-sec-reviews" class="adm-section hidden space-y-5">
+                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm space-y-4">
+                                <h3 class="font-bold text-navy flex items-center gap-2 text-sm sm:text-base">
+                                    <i data-lucide="message-square-reply" class="w-4 h-4 text-pinksoft"></i> Kelola Ulasan Pelanggan
+                                </h3>
+                                <div id="adminReviewsList" class="space-y-3"></div>
                             </div>
                         </div>
 
@@ -1010,104 +1029,126 @@
                                 </form>
                             </div>
 
-                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm flex flex-col justify-between">
-                                <div>
-                                    <h3 class="font-bold text-navy flex items-center gap-2 mb-1">
-                                        <i data-lucide="users" class="w-4 h-4 text-pinksoft"></i> Tim Admin & Fee (<span class="fee-rate-label">80%</span>)
-                                    </h3>
-                                    <p class="text-xs text-slate-500 mb-4">Klik nama admin untuk membuka <strong>pop-up</strong> daftar kerjaan (yang sudah & belum dikerjakan) beserta status fee.</p>
-                                    <div id="adminWorkloadList" class="space-y-2.5 max-h-[520px] overflow-y-auto custom-scroll pr-1"></div>
-                                </div>
-                                <form onsubmit="handleAddAdminMember(event)" class="mt-5 pt-4 border-t border-slate-100 flex gap-2">
-                                    <input type="text" id="newAdminName" placeholder="Tambah nama admin..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-skydeep" required>
-                                    <button type="submit" class="px-4 py-2.5 rounded-xl bg-navy text-white text-xs font-semibold hover:bg-slate-800 transition">+ Tambah</button>
-                                </form>
-                            </div>
-                        </div>
-
-                        <!-- SECTION: KAS -->
-                        <div id="adm-sec-kas" class="adm-section hidden space-y-5">
-                            <!-- Filter Rekapan Kas (Semua / Per Hari / Per Bulan) -->
-                            <div class="bg-white rounded-3xl p-4 sm:p-5 border border-blue-100 shadow-sm flex flex-wrap items-center justify-between gap-3">
-                                <div class="flex flex-wrap items-center gap-2">
-                                    <span class="text-xs font-bold text-navy mr-1 flex items-center gap-1.5"><i data-lucide="filter" class="w-3.5 h-3.5 text-skydeep"></i> Rekap:</span>
-                                    <button type="button" id="kasBtnAll" onclick="setKasPeriod('all')" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-skydeep text-white transition">Semua</button>
-                                    <button type="button" id="kasBtnDaily" onclick="setKasPeriod('daily')" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-skysoft transition">Per Hari</button>
-                                    <button type="button" id="kasBtnMonthly" onclick="setKasPeriod('monthly')" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 hover:bg-skysoft transition">Per Bulan</button>
-                                </div>
-                                <div class="flex items-center gap-2">
-                                    <input type="date" id="kasFilterDate" onchange="renderKas()" class="hidden px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-navy">
-                                    <input type="month" id="kasFilterMonth" onchange="renderKas()" class="hidden px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-navy">
-                                    <span id="kasPeriodLabel" class="text-[11px] font-semibold text-slate-500">Menampilkan semua transaksi</span>
-                                </div>
-                            </div>
-
-                            <!-- Ringkasan Rekap Uang Kas -->
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
-                                <div class="bg-white rounded-3xl p-4 sm:p-5 border border-emerald-100 shadow-sm">
-                                    <div class="text-[11px] font-semibold text-slate-500">Total Pemasukan</div>
-                                    <div id="kasTotalIn" class="text-xl sm:text-2xl font-bold text-emerald-600 mt-1">Rp0</div>
-                                </div>
-                                <div class="bg-white rounded-3xl p-4 sm:p-5 border border-rose-100 shadow-sm">
-                                    <div class="text-[11px] font-semibold text-slate-500">Total Pengeluaran</div>
-                                    <div id="kasTotalOut" class="text-xl sm:text-2xl font-bold text-rose-600 mt-1">Rp0</div>
-                                </div>
-                                <div class="bg-white rounded-3xl p-4 sm:p-5 border border-blue-100 shadow-sm">
-                                    <div class="text-[11px] font-semibold text-slate-500">Saldo Akhir Kas</div>
-                                    <div id="kasSaldoAkhir" class="text-xl sm:text-2xl font-bold text-navy mt-1">Rp0</div>
-                                </div>
-                            </div>
-
+                            <!-- Tim Admin & Fee 80% -->
                             <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm space-y-4">
-                                <div class="flex flex-wrap items-center justify-between gap-2">
-                                    <h3 class="font-bold text-navy flex items-center gap-2">
-                                        <i data-lucide="wallet" class="w-4 h-4 text-emerald-600"></i> Daftar Rekap Uang Kas
-                                    </h3>
-                                    <button onclick="syncCompletedOrdersToKas()" class="px-3.5 py-2 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-[11px] font-bold transition">
-                                        + Catat dari Order Selesai
-                                    </button>
-                                </div>
-                                <form onsubmit="handleAddKas(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                                    <select id="kasType" class="sm:col-span-3 px-2.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold">
-                                        <option value="in">Masuk</option>
-                                        <option value="out">Keluar</option>
-                                    </select>
-                                    <input type="text" id="kasDesc" placeholder="Keterangan..." class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-200 text-xs" required>
-                                    <input type="text" inputmode="numeric" id="kasAmount" placeholder="Nominal (Rp)" class="sm:col-span-2 px-2.5 py-2 rounded-xl border border-slate-200 text-xs" required>
-                                    <button type="submit" class="sm:col-span-2 py-2 rounded-xl bg-skydeep text-white text-xs font-semibold hover:bg-blue-700">Simpan</button>
-                                </form>
-                                <div class="overflow-x-auto custom-scroll border border-slate-100 rounded-2xl">
-                                    <table class="w-full text-left border-collapse text-xs">
-                                        <thead>
-                                            <tr class="bg-slate-50 text-slate-500 uppercase text-[10px] tracking-wider border-b border-slate-100">
-                                                <th class="py-3 px-4">Tanggal</th>
-                                                <th class="py-3 px-4">Jenis</th>
-                                                <th class="py-3 px-4">Keterangan</th>
-                                                <th class="py-3 px-4 text-right">Nominal</th>
-                                                <th class="py-3 px-4 text-right">Aksi</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="kasTableBody" class="divide-y divide-slate-100"></tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- SECTION: REVIEWS -->
-                        <div id="adm-sec-reviews" class="adm-section hidden">
-                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm space-y-3">
-                                <h3 class="font-bold text-navy flex items-center gap-2">
-                                    <i data-lucide="message-square-reply" class="w-4 h-4 text-pinksoft"></i> Kelola & Balas Ulasan
+                                <h3 class="font-bold text-navy flex items-center gap-2 text-sm sm:text-base">
+                                    <i data-lucide="users" class="w-4 h-4 text-pinksoft"></i> Tim Admin & Bagi Hasil (<span class="fee-rate-label">80%</span>)
                                 </h3>
-                                <div id="adminReviewsList" class="space-y-2.5 max-h-[420px] overflow-y-auto custom-scroll pr-1"></div>
+                                <form onsubmit="handleAddAdminMember(event)" class="flex gap-2 text-xs">
+                                    <input type="text" id="newAdminName" placeholder="Nama anggota admin baru..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep font-semibold" required>
+                                    <button type="submit" class="btn-df btn-df-primary px-5 py-2.5 rounded-xl text-xs whitespace-nowrap">+ Tambah Admin</button>
+                                </form>
+                                <div id="adminWorkloadList" class="space-y-2.5"></div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-
     </main>
+
+    <!-- Modal Pop-up Pilih Paket (Katalog Publik) -->
+    <div id="servicePlansModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl w-full max-w-xl max-h-[85vh] overflow-y-auto custom-scroll shadow-2xl border border-blue-100 p-6 space-y-4">
+            <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-skysoft text-skydeep flex items-center justify-center shrink-0">
+                        <i id="plansModalIcon" data-lucide="layout-grid" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="text-[10px] font-bold bg-pinkpale text-pinksoft px-2.5 py-0.5 rounded-full">Pilih Paket</span>
+                        <h3 id="plansModalTitle" class="text-lg font-bold text-navy truncate">Layanan</h3>
+                    </div>
+                </div>
+                <button type="button" onclick="closeServicePlansModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-navy flex items-center justify-center shrink-0">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div id="plansModalList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+        </div>
+    </div>
+
+    <!-- Modal Pop-up Tambah Orderan Manual (Admin) -->
+    <div id="addOrderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4">
+        <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-hidden shadow-2xl border border-blue-100 flex flex-col">
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3 bg-gradient-to-r from-skysoft/80 via-white to-pinkpale/60">
+                <div>
+                    <span class="text-[10px] font-bold bg-skysoft text-skydeep px-2.5 py-0.5 rounded-full border border-blue-100">Order Manual</span>
+                    <h3 class="text-lg font-bold text-navy mt-0.5">Tambah Orderan Baru</h3>
+                </div>
+                <button type="button" onclick="closeAddOrderModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-navy flex items-center justify-center shrink-0 transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAddManualOrder(event)" class="p-6 overflow-y-auto custom-scroll space-y-3.5 text-xs flex-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Nama Customer</label>
+                        <input type="text" id="manName" placeholder="Nama Customer" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep font-semibold" required>
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Kontak (opsional)</label>
+                        <div class="flex gap-1.5">
+                            <select id="manContactPlatform" class="px-2.5 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold text-navy">
+                                <option value="WA">WA</option>
+                                <option value="IG">IG</option>
+                                <option value="TikTok">TikTok</option>
+                                <option value="X">X</option>
+                            </select>
+                            <input type="text" id="manContactValue" placeholder="No WA / @username" class="flex-1 min-w-0 px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Layanan</label>
+                        <input type="text" id="manService" placeholder="Contoh: Makalah / Jasa Ketik" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep font-semibold" required>
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Jumlah & Satuan</label>
+                        <div class="flex gap-1.5">
+                            <input type="number" id="manQty" value="1" min="1" placeholder="Jml" class="w-20 px-3 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep font-bold" required>
+                            <select id="manUnit" class="flex-1 px-2.5 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold text-navy">
+                                <option value="Halaman">Halaman</option>
+                                <option value="Lembar">Lembar</option>
+                                <option value="Soal">Soal</option>
+                                <option value="Slide">Slide</option>
+                                <option value="Paket">Paket</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Total Harga (Rp)</label>
+                        <input type="text" inputmode="numeric" id="manPrice" placeholder="Contoh: 25000" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep font-semibold" required>
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Deadline</label>
+                        <input type="date" id="manDeadline" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep font-semibold" required>
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Admin Penanggung Jawab</label>
+                        <select id="manAdmin" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold text-navy"></select>
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Catatan (opsional)</label>
+                        <input type="text" id="manNotes" placeholder="Catatan singkat..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep">
+                    </div>
+                </div>
+
+                <label class="flex items-center gap-2 p-3 rounded-2xl bg-rose-50 border border-rose-200 text-[11px] font-bold text-rose-600 cursor-pointer">
+                    <input type="checkbox" id="manInrush" class="w-4 h-4 accent-rose-600 rounded">
+                    <span>Inrush Order (&lt; 1x24 jam)</span>
+                </label>
+
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeAddOrderModal()" class="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="btn-df btn-df-primary px-6 py-2.5 rounded-full text-xs">
+                        Simpan Order
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
     <!-- Checkout Modal -->
     <div id="checkoutModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
@@ -1129,10 +1170,68 @@
                         <label class="text-xs font-semibold text-slate-600 block mb-1">Nama Lengkap</label>
                         <input type="text" id="coName" placeholder="Nama kamu" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-skydeep" required>
                     </div>
-                    <div>
+                    <div class="relative">
                         <label class="text-xs font-semibold text-slate-600 block mb-1">Deadline (Tanggal & Jam)</label>
-                        <input type="datetime-local" id="coDeadline" onchange="checkAutoInrush()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-skydeep" required>
+                        <input type="hidden" id="coDeadline" required>
+                        <button type="button" id="coDeadlineTrigger" onclick="toggleCustomDatePicker()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm text-left flex items-center justify-between gap-2 focus:outline-none focus:ring-2 focus:ring-skydeep hover:border-skydeep/60 transition">
+                            <span id="coDeadlineDisplay" class="text-slate-400 font-medium truncate">Pilih tanggal & jam...</span>
+                            <span class="w-7 h-7 rounded-lg bg-skysoft text-skydeep flex items-center justify-center shrink-0">
+                                <i data-lucide="calendar-clock" class="w-4 h-4"></i>
+                            </span>
+                        </button>
                         <p id="coDeadlineHint" class="text-[10px] text-slate-400 mt-1">Pilih tanggal & jam maksimal pengumpulan tugas.</p>
+
+                        <!-- Popover Kalender Kustom Diksi Friends -->
+                        <div id="customDatePicker" class="hidden absolute right-0 sm:right-0 left-0 sm:left-auto mt-2 z-[70] w-full sm:w-80 bg-white rounded-3xl shadow-2xl border border-blue-100 p-4 space-y-3">
+                            <!-- Header Bulan -->
+                            <div class="flex items-center justify-between">
+                                <button type="button" onclick="changeDpMonth(-1)" class="w-8 h-8 rounded-xl bg-skysoft hover:bg-blue-100 text-skydeep flex items-center justify-center transition">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <div id="dpMonthLabel" class="font-bold text-navy text-sm">Desember 2026</div>
+                                <button type="button" onclick="changeDpMonth(1)" class="w-8 h-8 rounded-xl bg-skysoft hover:bg-blue-100 text-skydeep flex items-center justify-center transition">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Nama Hari -->
+                            <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-bold text-slate-400">
+                                <span>Min</span><span>Sen</span><span>Sel</span><span>Rab</span><span>Kam</span><span>Jum</span><span>Sab</span>
+                            </div>
+
+                            <!-- Grid Tanggal -->
+                            <div id="dpDaysGrid" class="grid grid-cols-7 gap-1 text-center text-xs"></div>
+
+                            <!-- Pemilih Jam & Menit -->
+                            <div class="pt-2.5 border-t border-slate-100 flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5 text-xs font-bold text-navy">
+                                    <span class="w-7 h-7 rounded-lg bg-pinkpale text-pinksoft flex items-center justify-center">
+                                        <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                                    </span>
+                                    <span>Jam</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <select id="dpHour" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-navy focus:outline-none focus:ring-2 focus:ring-skydeep"></select>
+                                    <span class="font-bold text-slate-400">:</span>
+                                    <select id="dpMinute" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-slate-50 text-xs font-bold text-navy focus:outline-none focus:ring-2 focus:ring-skydeep"></select>
+                                </div>
+                            </div>
+
+                            <!-- Aksi Bawah -->
+                            <div class="pt-2 flex items-center justify-between gap-2">
+                                <button type="button" onclick="selectDpToday()" class="px-3 py-1.5 rounded-full bg-skysoft hover:bg-blue-100 text-skydeep text-[11px] font-bold transition">
+                                    Hari Ini
+                                </button>
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="closeCustomDatePicker()" class="px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 text-[11px] font-bold transition">
+                                        Batal
+                                    </button>
+                                    <button type="button" onclick="applyCustomDatePicker()" class="btn-df btn-df-primary px-4 py-1.5 rounded-full text-[11px]">
+                                        Pilih
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -1679,7 +1778,7 @@
 
         // ======================== HELPERS ========================
         function syncBodyScrollLock() {
-            const modalIds = ['checkoutModal', 'servicePlansModal', 'adminTeamModal', 'adminCatalogModal', 'addServiceModal', 'editCustomerModal', 'addCustomerModal'];
+            const modalIds = ['checkoutModal', 'servicePlansModal', 'adminTeamModal', 'adminCatalogModal', 'addServiceModal', 'addOrderModal', 'editCustomerModal', 'addCustomerModal'];
             const anyOpen = modalIds.some(id => {
                 const el = document.getElementById(id);
                 return el && !el.classList.contains('hidden');
@@ -1970,12 +2069,152 @@
         }
 
         function closeCheckoutModal() {
+            closeCustomDatePicker();
             const modal = document.getElementById('checkoutModal');
             if (modal) {
                 modal.classList.add('hidden');
                 modal.classList.remove('flex');
                 syncBodyScrollLock();
             }
+        }
+
+        // ======================== CUSTOM DATE & TIME PICKER ========================
+        const dpMonthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+        let dpViewDate = new Date();
+        let dpSelectedDate = new Date();
+
+        function initCustomDatePickerSelects() {
+            const hSel = document.getElementById('dpHour');
+            const mSel = document.getElementById('dpMinute');
+            if (hSel && !hSel.options.length) {
+                for (let h = 0; h < 24; h++) {
+                    const val = String(h).padStart(2, '0');
+                    hSel.innerHTML += `<option value="${val}">${val}</option>`;
+                }
+            }
+            if (mSel && !mSel.options.length) {
+                for (let m = 0; m < 60; m += 5) {
+                    const val = String(m).padStart(2, '0');
+                    mSel.innerHTML += `<option value="${val}">${val}</option>`;
+                }
+            }
+        }
+
+        function toggleCustomDatePicker() {
+            const el = document.getElementById('customDatePicker');
+            if (!el) return;
+            if (el.classList.contains('hidden')) {
+                initCustomDatePickerSelects();
+                const currentVal = document.getElementById('coDeadline')?.value;
+                if (currentVal) {
+                    const parsed = new Date(currentVal);
+                    if (!isNaN(parsed.getTime())) {
+                        dpSelectedDate = new Date(parsed);
+                        dpViewDate = new Date(parsed.getFullYear(), parsed.getMonth(), 1);
+                    }
+                } else {
+                    const now = new Date();
+                    dpSelectedDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 23, 55);
+                    dpViewDate = new Date(now.getFullYear(), now.getMonth(), 1);
+                }
+                const hSel = document.getElementById('dpHour');
+                const mSel = document.getElementById('dpMinute');
+                if (hSel) hSel.value = String(dpSelectedDate.getHours()).padStart(2, '0');
+                if (mSel) {
+                    const roundedMin = Math.floor(dpSelectedDate.getMinutes() / 5) * 5;
+                    mSel.value = String(roundedMin).padStart(2, '0');
+                }
+                renderCustomDatePicker();
+                el.classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+            } else {
+                closeCustomDatePicker();
+            }
+        }
+
+        function closeCustomDatePicker() {
+            const el = document.getElementById('customDatePicker');
+            if (el) el.classList.add('hidden');
+        }
+
+        function changeDpMonth(offset) {
+            dpViewDate = new Date(dpViewDate.getFullYear(), dpViewDate.getMonth() + offset, 1);
+            renderCustomDatePicker();
+        }
+
+        function renderCustomDatePicker() {
+            const label = document.getElementById('dpMonthLabel');
+            const grid = document.getElementById('dpDaysGrid');
+            if (!label || !grid) return;
+
+            const year = dpViewDate.getFullYear();
+            const month = dpViewDate.getMonth();
+            label.textContent = `${dpMonthNames[month]} ${year}`;
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const today = new Date();
+
+            let html = '';
+            for (let i = 0; i < firstDay; i++) {
+                html += `<span></span>`;
+            }
+            for (let d = 1; d <= daysInMonth; d++) {
+                const isSelected = dpSelectedDate &&
+                    dpSelectedDate.getFullYear() === year &&
+                    dpSelectedDate.getMonth() === month &&
+                    dpSelectedDate.getDate() === d;
+                const isToday = today.getFullYear() === year &&
+                    today.getMonth() === month &&
+                    today.getDate() === d;
+
+                let cls = 'w-9 h-9 mx-auto rounded-xl font-semibold flex items-center justify-center transition ';
+                if (isSelected) {
+                    cls += 'bg-gradient-to-br from-skydeep to-blue-400 text-white shadow-md shadow-blue-500/30 font-bold';
+                } else if (isToday) {
+                    cls += 'bg-pinkpale text-pinksoft border border-pink-200 font-bold hover:bg-pink-100';
+                } else {
+                    cls += 'text-navy hover:bg-skysoft hover:text-skydeep';
+                }
+                html += `<button type="button" onclick="selectDpDay(${year}, ${month}, ${d})" class="${cls}">${d}</button>`;
+            }
+            grid.innerHTML = html;
+        }
+
+        function selectDpDay(year, month, day) {
+            dpSelectedDate = new Date(year, month, day, dpSelectedDate.getHours(), dpSelectedDate.getMinutes());
+            renderCustomDatePicker();
+        }
+
+        function selectDpToday() {
+            const now = new Date();
+            dpSelectedDate = new Date(now.getFullYear(), now.getMonth(), now.getDate(), now.getHours(), Math.floor(now.getMinutes() / 5) * 5);
+            dpViewDate = new Date(now.getFullYear(), now.getMonth(), 1);
+            const hSel = document.getElementById('dpHour');
+            const mSel = document.getElementById('dpMinute');
+            if (hSel) hSel.value = String(dpSelectedDate.getHours()).padStart(2, '0');
+            if (mSel) mSel.value = String(dpSelectedDate.getMinutes()).padStart(2, '0');
+            renderCustomDatePicker();
+        }
+
+        function applyCustomDatePicker() {
+            const h = document.getElementById('dpHour')?.value || '23';
+            const m = document.getElementById('dpMinute')?.value || '55';
+            const y = dpSelectedDate.getFullYear();
+            const mo = String(dpSelectedDate.getMonth() + 1).padStart(2, '0');
+            const d = String(dpSelectedDate.getDate()).padStart(2, '0');
+
+            const isoVal = `${y}-${mo}-${d}T${h}:${m}`;
+            const hiddenInp = document.getElementById('coDeadline');
+            const displayEl = document.getElementById('coDeadlineDisplay');
+            if (hiddenInp) hiddenInp.value = isoVal;
+            if (displayEl) {
+                displayEl.textContent = `${d} ${dpMonthNames[dpSelectedDate.getMonth()].slice(0, 3)} ${y}, ${h}:${m}`;
+                displayEl.classList.remove('text-slate-400');
+                displayEl.classList.add('text-navy', 'font-bold');
+            }
+            closeCustomDatePicker();
+            checkAutoInrush();
         }
 
         function checkAutoInrush() {
@@ -2238,6 +2477,31 @@
         }
 
         // ======================== ADMIN: ORDERS ========================
+        function openAddOrderModal() {
+            const manAdminSelect = document.getElementById('manAdmin');
+            if (manAdminSelect) {
+                manAdminSelect.innerHTML = adminTeam.length
+                    ? adminTeam.map(a => `<option value="${a}">${a}</option>`).join('')
+                    : `<option value="">(Belum ada admin)</option>`;
+            }
+            const modal = document.getElementById('addOrderModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                syncBodyScrollLock();
+                if (window.lucide) lucide.createIcons();
+            }
+        }
+
+        function closeAddOrderModal() {
+            const modal = document.getElementById('addOrderModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                syncBodyScrollLock();
+            }
+        }
+
         async function handleAddManualOrder(e) {
             e.preventDefault();
             const docId = 'DF-' + Date.now().toString().slice(-6);
@@ -2266,10 +2530,16 @@
             };
 
             orders.push(newOrder);
-            await window.fbSync.saveDoc('orders', docId, newOrder);
+            closeAddOrderModal();
             e.target.reset();
             renderAdmin();
             showToast(`Order manual ${orderId} disimpan!`);
+
+            if (window.fbSync && typeof window.fbSync.saveDoc === 'function') {
+                window.fbSync.saveDoc('orders', docId, newOrder).catch(err => {
+                    console.warn('[Firebase] Gagal simpan order manual:', err);
+                });
+            }
         }
 
         async function updateOrderStatus(orderId, newStatus) {
@@ -2277,100 +2547,35 @@
             if (!o) return;
             o.status = newStatus;
             if (newStatus === 'Selesai') o.progress = 100;
-            await window.fbSync.saveDoc('orders', orderId.replace(/^#/, ''), o);
             renderAdmin();
+            await window.fbSync.saveDoc('orders', orderId.replace(/^#/, ''), o);
+            showToast(`Status ${orderId} diubah ke ${newStatus}`);
         }
 
-        async function updateOrderProgress(orderId, val) {
+        async function updateOrderProgress(orderId, newProgress) {
             const o = orders.find(x => x.id === orderId);
             if (!o) return;
-            o.progress = Math.max(0, Math.min(100, Number(val || 0)));
-            await window.fbSync.saveDoc('orders', orderId.replace(/^#/, ''), o);
+            const val = Math.max(0, Math.min(100, Number(newProgress || 0)));
+            o.progress = val;
+            if (val === 100) o.status = 'Selesai';
             renderAdmin();
+            await window.fbSync.saveDoc('orders', orderId.replace(/^#/, ''), o);
+            showToast(`Progress ${orderId} disimpan: ${val}%`);
         }
 
         async function deleteOrder(orderId) {
             orders = orders.filter(x => x.id !== orderId);
-            await window.fbSync.removeDoc('orders', orderId.replace(/^#/, ''));
             renderAdmin();
+            await window.fbSync.removeDoc('orders', orderId.replace(/^#/, ''));
             showToast(`Order ${orderId} dihapus.`);
         }
 
-        // ======================== ADMIN: CALENDAR ========================
-        function changeCalendarMonth(delta) {
-            calDate = new Date(calDate.getFullYear(), calDate.getMonth() + delta, 1);
-            renderCalendar();
-        }
-
-        function selectCalendarDate(dateStr) {
-            selectedDateFilter = dateStr;
-            renderCalendar();
-            renderAdmin();
-        }
-
-        function clearDateFilter() {
-            selectedDateFilter = null;
-            renderCalendar();
-            renderAdmin();
-        }
-
-        function renderCalendar() {
-            const grid = document.getElementById('calendarGrid');
-            const label = document.getElementById('calMonthLabel');
-            const recapText = document.getElementById('dailyRecapText');
-            const clearBtn = document.getElementById('btnClearDate');
-            if (!grid || !label) return;
-
-            const year = calDate.getFullYear();
-            const month = calDate.getMonth();
-            const monthNames = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-            label.textContent = `${monthNames[month]} ${year}`;
-
-            const firstDay = new Date(year, month, 1).getDay();
-            const daysInMonth = new Date(year, month + 1, 0).getDate();
-            let html = '';
-
-            for (let i = 0; i < firstDay; i++) html += `<div></div>`;
-            for (let d = 1; d <= daysInMonth; d++) {
-                const ds = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-                const dayOrders = orders.filter(o => (o.deadline || '').startsWith(ds));
-                const isSelected = selectedDateFilter === ds;
-                html += `
-                    <button type="button" onclick="selectCalendarDate('${ds}')" class="p-2 rounded-xl border text-xs font-semibold flex flex-col items-center justify-center gap-0.5 transition ${isSelected ? 'bg-skydeep text-white border-skydeep' : 'bg-white hover:bg-skysoft border-slate-100 text-navy'}">
-                        <span>${d}</span>
-                        ${dayOrders.length ? `<span class="text-[9px] font-bold px-1.5 rounded-full ${isSelected ? 'bg-white/25 text-white' : 'bg-pinkpale text-pinksoft'}">${dayOrders.length}</span>` : `<span class="h-3"></span>`}
-                    </button>
-                `;
-            }
-            grid.innerHTML = html;
-
-            if (selectedDateFilter) {
-                const count = orders.filter(o => (o.deadline || '').startsWith(selectedDateFilter)).length;
-                if (recapText) recapText.textContent = `Tanggal ${selectedDateFilter}: ada ${count} order deadline.`;
-                if (clearBtn) clearBtn.classList.remove('hidden');
-            } else {
-                if (recapText) recapText.textContent = 'Pilih tanggal untuk melihat rekap harian.';
-                if (clearBtn) clearBtn.classList.add('hidden');
-            }
-        }
-
-        // ======================== ADMIN: KATALOG & PAKET POP-UP ========================
+        // ======================== ADMIN: POP-UP TAMBAH LAYANAN KATALOG ========================
         let tempNewPlans = [];
 
         function openAddServiceModal() {
-            const nameEl = document.getElementById('newSrvName');
-            const descEl = document.getElementById('newSrvDesc');
-            const snkEl = document.getElementById('newSrvSnk');
-            const iconEl = document.getElementById('newSrvIcon');
-            if (nameEl) nameEl.value = '';
-            if (descEl) descEl.value = '';
-            if (snkEl) snkEl.value = '';
-            if (iconEl) iconEl.value = 'file-text';
-
-            // Default 1 baris plan siap diisi
             tempNewPlans = [{ name: '', price: '', unit: 'Lembar', isStart: false }];
             renderTempPlanRows();
-
             const modal = document.getElementById('addServiceModal');
             if (modal) {
                 modal.classList.remove('hidden');
@@ -2395,90 +2600,86 @@
         }
 
         function removeTempPlanRow(idx) {
-            if (tempNewPlans.length <= 1) {
-                showToast('Minimal harus ada 1 plan layanan.');
-                return;
-            }
+            if (tempNewPlans.length <= 1) return;
             tempNewPlans.splice(idx, 1);
             renderTempPlanRows();
-        }
-
-        function updateTempPlanField(idx, field, value) {
-            if (tempNewPlans[idx]) tempNewPlans[idx][field] = value;
         }
 
         function renderTempPlanRows() {
             const container = document.getElementById('newSrvPlansContainer');
             if (!container) return;
             container.innerHTML = tempNewPlans.map((p, idx) => `
-                <div class="p-3.5 rounded-2xl border border-pink-100 bg-pinkpale/30 space-y-2.5">
+                <div class="p-3 rounded-2xl bg-slate-50 border border-slate-200 space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                        <span class="font-bold text-navy text-xs">Plan ${idx + 1}</span>
-                        <button type="button" onclick="removeTempPlanRow(${idx})" class="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-[10px] transition">
-                            Hapus Plan
-                        </button>
+                        <span class="text-[11px] font-bold text-navy">Plan ${idx + 1}</span>
+                        ${tempNewPlans.length > 1 ? `<button type="button" onclick="removeTempPlanRow(${idx})" class="text-[10px] font-bold text-rose-600 hover:underline">Hapus Plan</button>` : ''}
                     </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                        <input type="text" value="${(p.name || '').replace(/"/g, '&quot;')}" oninput="updateTempPlanField(${idx}, 'name', this.value)" placeholder="Nama plan (contoh: Ketik Word)" class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-skydeep font-semibold" required>
-                        <input type="text" inputmode="numeric" value="${p.price || ''}" oninput="updateTempPlanField(${idx}, 'price', this.value)" placeholder="Harga (contoh: 5000)" class="sm:col-span-3 px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-skydeep font-semibold" required>
-                        <select onchange="updateTempPlanField(${idx}, 'unit', this.value)" class="sm:col-span-4 px-2.5 py-2 rounded-xl border border-slate-200 bg-white font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-skydeep">
-                            ${['Lembar', 'Halaman', 'Soal', 'Slide', 'Paket', 'File', 'Jam'].map(u => `<option value="${u}" ${(p.unit || 'Lembar') === u ? 'selected' : ''}>per ${u}</option>`).join('')}
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <input type="text" placeholder="Nama Plan (mis: Ketik Word)" value="${p.name}" oninput="tempNewPlans[${idx}].name = this.value" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold" required>
+                        <input type="text" inputmode="numeric" placeholder="Harga Rp (mis: 5000)" value="${p.price}" oninput="tempNewPlans[${idx}].price = this.value" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold" required>
+                        <select onchange="tempNewPlans[${idx}].unit = this.value" class="px-2.5 py-2 rounded-xl border border-slate-200 bg-white font-semibold text-navy">
+                            ${['Lembar','Halaman','Soal','Slide','Paket'].map(u => `<option value="${u}" ${p.unit === u ? 'selected' : ''}>Per ${u}</option>`).join('')}
                         </select>
                     </div>
                     <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 cursor-pointer">
-                        <input type="checkbox" ${p.isStart ? 'checked' : ''} onchange="updateTempPlanField(${idx}, 'isStart', this.checked)" class="w-3.5 h-3.5 accent-pinksoft rounded">
-                        <span>Tandai harga sebagai "✨ Mulai dari"</span>
+                        <input type="checkbox" ${p.isStart ? 'checked' : ''} onchange="tempNewPlans[${idx}].isStart = this.checked" class="w-3.5 h-3.5 accent-pinksoft rounded">
+                        <span>Tandai harga "Mulai dari"</span>
                     </label>
                 </div>
             `).join('');
-            if (window.lucide) lucide.createIcons();
         }
 
         async function handleAddServiceModalSubmit(e) {
             e.preventDefault();
             const name = document.getElementById('newSrvName').value.trim();
-            const desc = document.getElementById('newSrvDesc').value.trim();
-            const snk = (document.getElementById('newSrvSnk')?.value || '').trim();
             const icon = document.getElementById('newSrvIcon').value;
+            const desc = document.getElementById('newSrvDesc').value.trim();
+            const snk = document.getElementById('newSrvSnk').value.trim();
+            if (!name) return;
 
             const plans = tempNewPlans
+                .filter(p => p.name.trim())
                 .map(p => ({
-                    name: String(p.name || '').trim(),
+                    name: p.name.trim(),
                     price: parseNumeric(p.price),
                     unit: p.unit || 'Lembar',
                     isStart: !!p.isStart
-                }))
-                .filter(p => p.name);
-
-            if (!plans.length) {
-                showToast('Isi minimal 1 plan layanan.');
-                return;
-            }
+                }));
 
             const id = 'srv-' + Date.now();
-            const minPlan = plans.reduce((min, cur) => (cur.price < min.price ? cur : min), plans[0]);
             const newSrv = {
                 id,
                 name,
-                price: minPlan.price,
-                unit: minPlan.unit,
                 icon,
                 desc,
                 snk,
+                unit: plans[0]?.unit || 'Lembar',
+                price: plans[0]?.price || 0,
                 plans
             };
 
-            // Auto simpan & langsung tutup pop-up seketika
             servicesData.push(newSrv);
             closeAddServiceModal();
+            e.target.reset();
             window.refreshAllViews();
-            showToast(`Layanan "${name}" dengan ${plans.length} plan berhasil disimpan!`);
+            showToast(`Layanan "${name}" disimpan!`);
 
-            // Sinkronisasi ke Firebase di latar belakang
             if (window.fbSync && typeof window.fbSync.saveDoc === 'function') {
                 window.fbSync.saveDoc('services', id, newSrv).catch(err => {
-                    console.warn('[Firebase] Gagal sinkronisasi layanan baru:', err);
+                    console.warn('[Firebase] Gagal simpan layanan:', err);
                 });
+            }
+        }
+
+        function openAdminCatalogModal(srvId) {
+            selectedAdminCatalogId = srvId;
+            renderAdminCatalogModal(srvId);
+            const modal = document.getElementById('adminCatalogModal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                syncBodyScrollLock();
+                if (window.lucide) lucide.createIcons();
             }
         }
 
@@ -3145,6 +3346,54 @@
             renderCalendar();
             renderKas();
             if (window.lucide) lucide.createIcons();
+        }
+
+        // ======================== ADMIN: KALENDER DEADLINE ========================
+        function renderCalendar() {
+            const ovCal = document.getElementById('overviewCalendarPreview');
+            if (ovCal) {
+                const upcoming = orders
+                    .filter(o => o.status !== 'Selesai')
+                    .sort((a, b) => (a.deadline || '').localeCompare(b.deadline || ''))
+                    .slice(0, 4);
+                ovCal.innerHTML = upcoming.length ? upcoming.map(o => `
+                    <div class="p-3 rounded-2xl bg-skysoft/60 border border-blue-100 flex items-center justify-between gap-2 text-xs">
+                        <div class="min-w-0">
+                            <div class="font-bold text-navy truncate">${o.serviceName} • ${o.name}</div>
+                            <div class="text-[10px] text-slate-500">Admin: ${o.admin || '-'} • ${o.id}</div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-white text-pinksoft font-bold text-[10px] border border-pink-100 whitespace-nowrap">${o.deadline || '-'}</span>
+                    </div>
+                `).join('') : `<div class="text-xs text-slate-400 text-center py-4">Tidak ada deadline aktif.</div>`;
+            }
+
+            const calSec = document.getElementById('calendarGrid');
+            if (calSec) {
+                const year = calDate.getFullYear();
+                const month = calDate.getMonth();
+                const monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+                const labelEl = document.getElementById('calendarMonthLabel');
+                if (labelEl) labelEl.textContent = `${monthNames[month]} ${year}`;
+
+                const firstDay = new Date(year, month, 1).getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                let html = '';
+                for (let i = 0; i < firstDay; i++) {
+                    html += `<div class="p-2"></div>`;
+                }
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                    const dayOrders = orders.filter(o => (o.deadline || '').startsWith(dateStr));
+                    const isSelected = selectedDateFilter === dateStr;
+                    html += `
+                        <button type="button" onclick="selectedDateFilter = '${isSelected ? '' : dateStr}' || null; renderAdmin();" class="p-2 rounded-xl border text-left transition ${isSelected ? 'bg-skydeep text-white border-skydeep' : 'bg-white hover:bg-skysoft border-slate-100'}">
+                            <div class="font-bold text-xs">${d}</div>
+                            ${dayOrders.length ? `<div class="text-[9px] mt-0.5 font-bold ${isSelected ? 'text-blue-100' : 'text-pinksoft'}">${dayOrders.length} order</div>` : ''}
+                        </button>
+                    `;
+                }
+                calSec.innerHTML = html;
+            }
         }
 
         // ======================== PUBLIC: REVIEWS & STAR PICKER ========================
