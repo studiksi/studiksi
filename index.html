@@ -1406,7 +1406,15 @@
 
         // TODO: Jika tayang di Vercel, ganti objek firebaseConfig di bawah dengan config project Firebase milikmu
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'diksi-friends-prod';
-        const fallbackConfig = null; // Isi dengan { apiKey: "...", authDomain: "...", projectId: "...", ... } saat deploy ke Vercel
+        const fallbackConfig = {
+            apiKey: "AIzaSyDnfbJdHCQ0Dp6zQXiu508aPMlnfCGbis0",
+            authDomain: "stu-diksi.firebaseapp.com",
+            projectId: "stu-diksi",
+            storageBucket: "stu-diksi.firebasestorage.app",
+            messagingSenderId: "158438513819",
+            appId: "1:158438513819:web:c146c6f29a5f20e0e0ba3e",
+            measurementId: "G-52L0VGZ8CR"
+        };
         const firebaseConfig = typeof __firebase_config !== 'undefined'
             ? JSON.parse(__firebase_config)
             : fallbackConfig;
