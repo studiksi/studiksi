@@ -287,12 +287,12 @@
                             Bantu pengerjaan makalah, resume, PowerPoint, hitung-hitungan, dan diskusi tugas secara rapi, cepat, serta privasi 100% terjaga.
                         </p>
                     </div>
-                    <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <button type="button" onclick="switchTab('catalog')" class="btn-df btn-df-primary px-6 py-3 rounded-full text-sm">
-                            <i data-lucide="layout-grid" class="w-4 h-4"></i> Lihat Katalog
+                    <div class="flex flex-nowrap items-center gap-2 sm:gap-3 pt-2">
+                        <button type="button" onclick="switchTab('catalog')" class="btn-df btn-df-primary flex-1 sm:flex-none px-4 sm:px-6 py-3 rounded-full text-xs sm:text-sm whitespace-nowrap">
+                            <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i> Lihat Katalog
                         </button>
-                        <button type="button" onclick="switchTab('track')" class="btn-df btn-df-soft px-6 py-3 rounded-full text-sm">
-                            <i data-lucide="search" class="w-4 h-4"></i> Lacak Progress
+                        <button type="button" onclick="switchTab('track')" class="btn-df btn-df-soft flex-1 sm:flex-none px-4 sm:px-6 py-3 rounded-full text-xs sm:text-sm whitespace-nowrap">
+                            <i data-lucide="search" class="w-4 h-4 shrink-0"></i> Lacak Progress
                         </button>
                     </div>
                 </div>
@@ -328,9 +328,9 @@
                     <div class="relative z-10 mt-6 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-2 text-xs text-blue-200">
                         <div class="flex flex-wrap items-center gap-2 min-w-0">
                             <span id="homeOfficialSocials" class="font-semibold text-white">Follow us:</span>
-                            <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-blue-100 border border-white/15">TikTok</span>
-                            <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-blue-100 border border-white/15">Instagram</span>
-                            <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold text-blue-100 border border-white/15">Twitter</span>
+                            <a id="homeLinkTiktok" href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/25 text-[10px] font-semibold text-blue-100 border border-white/15 transition">TikTok</a>
+                            <a id="homeLinkInstagram" href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/25 text-[10px] font-semibold text-blue-100 border border-white/15 transition">Instagram</a>
+                            <a id="homeLinkTwitter" href="https://x.com" target="_blank" rel="noopener noreferrer" class="px-2.5 py-0.5 rounded-full bg-white/10 hover:bg-white/25 text-[10px] font-semibold text-blue-100 border border-white/15 transition">Twitter</a>
                         </div>
                         <span class="font-bold text-white flex items-center gap-1 shrink-0"><i data-lucide="shield" class="w-3.5 h-3.5 text-pinksoft"></i> Amanah</span>
                     </div>
@@ -706,30 +706,30 @@
                             </div>
                         </div>
 
-                        <nav class="flex lg:flex-col gap-1.5 overflow-x-auto custom-scroll pb-1 lg:pb-0">
-                            <button type="button" data-adm-tab="overview" onclick="switchAdminSection('overview')" class="adm-nav-btn w-auto lg:w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition bg-skydeep text-white shadow-sm">
-                                <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>Ringkasan</span>
+                        <nav class="grid grid-cols-2 lg:flex lg:flex-col gap-1.5">
+                            <button type="button" data-adm-tab="overview" onclick="switchAdminSection('overview')" class="adm-nav-btn w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap transition bg-skydeep text-white shadow-sm">
+                                <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i><span>Ringkasan</span>
                             </button>
-                            <button type="button" data-adm-tab="orders" onclick="switchAdminSection('orders')" class="adm-nav-btn w-auto lg:w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep">
-                                <i data-lucide="table" class="w-4 h-4"></i><span>Daftar Orderan</span>
+                            <button type="button" data-adm-tab="orders" onclick="switchAdminSection('orders')" class="adm-nav-btn w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep">
+                                <i data-lucide="table" class="w-4 h-4 shrink-0"></i><span>Daftar Orderan</span>
                             </button>
-                            <button type="button" data-adm-tab="catalog" onclick="switchAdminSection('catalog')" class="adm-nav-btn w-auto lg:w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep">
-                                <i data-lucide="layout-grid" class="w-4 h-4"></i><span>Kelola Katalog</span>
+                            <button type="button" data-adm-tab="catalog" onclick="switchAdminSection('catalog')" class="adm-nav-btn w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep">
+                                <i data-lucide="layout-grid" class="w-4 h-4 shrink-0"></i><span>Kelola Katalog</span>
                             </button>
-                            <button type="button" data-adm-tab="customers" onclick="switchAdminSection('customers')" class="adm-nav-btn w-auto lg:w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep">
-                                <i data-lucide="user-round" class="w-4 h-4"></i><span>Daftar Customer</span>
+                            <button type="button" data-adm-tab="customers" onclick="switchAdminSection('customers')" class="adm-nav-btn w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep">
+                                <i data-lucide="user-round" class="w-4 h-4 shrink-0"></i><span>Daftar Customer</span>
                             </button>
-                            <button type="button" data-adm-tab="calendar" onclick="switchAdminSection('calendar')" class="adm-nav-btn w-auto lg:w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep">
-                                <i data-lucide="calendar-days" class="w-4 h-4"></i><span>Kalender Deadline</span>
+                            <button type="button" data-adm-tab="calendar" onclick="switchAdminSection('calendar')" class="adm-nav-btn w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep">
+                                <i data-lucide="calendar-days" class="w-4 h-4 shrink-0"></i><span>Kalender Deadline</span>
                             </button>
-                            <button type="button" data-adm-tab="team" onclick="switchAdminSection('team')" class="adm-nav-btn w-auto lg:w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep">
-                                <i data-lucide="users" class="w-4 h-4"></i><span>Tim & Fee 80%</span>
+                            <button type="button" data-adm-tab="kas" onclick="switchAdminSection('kas')" class="adm-nav-btn w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep">
+                                <i data-lucide="wallet" class="w-4 h-4 shrink-0"></i><span>Uang Kas (20%)</span>
                             </button>
-                            <button type="button" data-adm-tab="kas" onclick="switchAdminSection('kas')" class="adm-nav-btn w-auto lg:w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep">
-                                <i data-lucide="wallet" class="w-4 h-4"></i><span>Uang Kas (20%)</span>
+                            <button type="button" data-adm-tab="reviews" onclick="switchAdminSection('reviews')" class="adm-nav-btn w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep">
+                                <i data-lucide="message-square-reply" class="w-4 h-4 shrink-0"></i><span>Kelola Ulasan</span>
                             </button>
-                            <button type="button" data-adm-tab="reviews" onclick="switchAdminSection('reviews')" class="adm-nav-btn w-auto lg:w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep">
-                                <i data-lucide="message-square-reply" class="w-4 h-4"></i><span>Kelola Ulasan</span>
+                            <button type="button" data-adm-tab="team" onclick="switchAdminSection('team')" class="adm-nav-btn w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep">
+                                <i data-lucide="settings" class="w-4 h-4 shrink-0"></i><span>Settings</span>
                             </button>
                         </nav>
 
@@ -977,17 +977,17 @@
                             </div>
                         </div>
 
-                        <!-- SECTION: TEAM & FEE 80% -->
+                        <!-- SECTION: SETTINGS (SETTING ADMIN & TIM) -->
                         <div id="adm-sec-team" class="adm-section hidden space-y-5">
-                            <!-- Pengaturan Fee Admin, Kas & Inrush -->
+                            <!-- Setting Admin -->
                             <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm space-y-3">
                                 <div class="flex flex-wrap items-center justify-between gap-2">
                                     <h3 class="font-bold text-navy flex items-center gap-2 text-sm sm:text-base">
-                                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-skydeep"></i> Pengaturan Fee & Inrush Order
+                                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-skydeep"></i> Setting Admin
                                     </h3>
                                     <span id="settingsPreviewBadge" class="text-[11px] font-bold bg-skysoft text-skydeep px-3 py-1 rounded-full">Admin 80% • Kas 20% • Inrush Rp15.000</span>
                                 </div>
-                                <form onsubmit="handleSaveSettings(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs items-end">
+                                <form onsubmit="handleSaveSettings(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs items-end">
                                     <div>
                                         <label class="font-semibold text-slate-600 block mb-1">Biaya Inrush (&lt; 24 jam) [Rp]</label>
                                         <input type="text" inputmode="numeric" id="setInrushFee" value="15000" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-bold text-navy focus:outline-none focus:ring-2 focus:ring-skydeep" required>
@@ -1000,12 +1000,26 @@
                                         <label class="font-semibold text-slate-600 block mb-1">Fee Kas (Otomatis %)</label>
                                         <input type="text" id="setKasRatePreview" value="20%" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-bold text-slate-500" readonly>
                                     </div>
-                                    <button type="submit" class="py-2 px-4 rounded-xl bg-skydeep hover:bg-blue-700 text-white font-bold transition whitespace-nowrap">
-                                        Simpan Pengaturan
-                                    </button>
-                                    <div class="sm:col-span-4">
+                                    <div class="sm:col-span-3">
                                         <label class="font-semibold text-slate-600 block mb-1">Teks Follow Us / Sosmed (tampil di Beranda)</label>
-                                        <input type="text" id="setOfficialSocials" placeholder="Contoh: Follow us @diksifriends" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-skydeep">
+                                        <input type="text" id="setOfficialSocials" placeholder="Contoh: Follow us:" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-skydeep">
+                                    </div>
+                                    <div>
+                                        <label class="font-semibold text-slate-600 block mb-1">Link TikTok</label>
+                                        <input type="url" id="setLinkTiktok" placeholder="https://tiktok.com/@akun" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-skydeep">
+                                    </div>
+                                    <div>
+                                        <label class="font-semibold text-slate-600 block mb-1">Link Instagram</label>
+                                        <input type="url" id="setLinkInstagram" placeholder="https://instagram.com/akun" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-skydeep">
+                                    </div>
+                                    <div>
+                                        <label class="font-semibold text-slate-600 block mb-1">Link Twitter / X</label>
+                                        <input type="url" id="setLinkTwitter" placeholder="https://x.com/akun" class="w-full px-3 py-2 rounded-xl border border-slate-200 font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-skydeep">
+                                    </div>
+                                    <div class="sm:col-span-3 pt-1">
+                                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-skydeep hover:bg-blue-700 text-white font-bold transition whitespace-nowrap">
+                                            Simpan Pengaturan
+                                        </button>
                                     </div>
                                 </form>
                             </div>
@@ -1501,12 +1515,20 @@
         let INRUSH_FEE = 15000;
         let ADMIN_FEE_RATE = 0.80; // 80% fee admin, 20% fee kas
         let OFFICIAL_SOCIALS = 'Follow us:';
+        let SOCIAL_LINKS = {
+            tiktok: 'https://tiktok.com',
+            instagram: 'https://instagram.com',
+            twitter: 'https://x.com'
+        };
 
         window.applyAppSettings = function (cfg) {
             if (!cfg) return;
             if (typeof cfg.inrushFee === 'number' && cfg.inrushFee >= 0) INRUSH_FEE = cfg.inrushFee;
             if (typeof cfg.adminFeeRate === 'number' && cfg.adminFeeRate >= 0 && cfg.adminFeeRate <= 1) ADMIN_FEE_RATE = cfg.adminFeeRate;
             if (typeof cfg.officialSocials === 'string' && cfg.officialSocials.trim()) OFFICIAL_SOCIALS = cfg.officialSocials.trim();
+            if (cfg.socialLinks && typeof cfg.socialLinks === 'object') {
+                SOCIAL_LINKS = { ...SOCIAL_LINKS, ...cfg.socialLinks };
+            }
             updateSettingsLabels();
             if (typeof window.refreshAllViews === 'function') window.refreshAllViews();
         };
@@ -1522,6 +1544,21 @@
             if (socEl) socEl.textContent = OFFICIAL_SOCIALS;
             const socInp = document.getElementById('setOfficialSocials');
             if (socInp && document.activeElement !== socInp) socInp.value = OFFICIAL_SOCIALS;
+
+            const ttEl = document.getElementById('homeLinkTiktok');
+            if (ttEl) ttEl.href = SOCIAL_LINKS.tiktok || 'https://tiktok.com';
+            const igEl = document.getElementById('homeLinkInstagram');
+            if (igEl) igEl.href = SOCIAL_LINKS.instagram || 'https://instagram.com';
+            const twEl = document.getElementById('homeLinkTwitter');
+            if (twEl) twEl.href = SOCIAL_LINKS.twitter || 'https://x.com';
+
+            const ttInp = document.getElementById('setLinkTiktok');
+            if (ttInp && document.activeElement !== ttInp) ttInp.value = SOCIAL_LINKS.tiktok || '';
+            const igInp = document.getElementById('setLinkInstagram');
+            if (igInp && document.activeElement !== igInp) igInp.value = SOCIAL_LINKS.instagram || '';
+            const twInp = document.getElementById('setLinkTwitter');
+            if (twInp && document.activeElement !== twInp) twInp.value = SOCIAL_LINKS.twitter || '';
+
             const coLbl = document.getElementById('coInrushFeeLabel');
             if (coLbl) coLbl.textContent = inrushText;
             const snkLbl = document.getElementById('snkInrushFeeLabel');
@@ -1554,14 +1591,21 @@
             const newInrush = parseNumeric(document.getElementById('setInrushFee').value);
             const newAdminPct = Math.max(0, Math.min(100, Number(document.getElementById('setAdminRate').value || 0)));
             const newSocials = (document.getElementById('setOfficialSocials')?.value || '').trim() || 'Follow us:';
+            const newLinks = {
+                tiktok: (document.getElementById('setLinkTiktok')?.value || '').trim() || 'https://tiktok.com',
+                instagram: (document.getElementById('setLinkInstagram')?.value || '').trim() || 'https://instagram.com',
+                twitter: (document.getElementById('setLinkTwitter')?.value || '').trim() || 'https://x.com'
+            };
             INRUSH_FEE = newInrush;
             ADMIN_FEE_RATE = newAdminPct / 100;
             OFFICIAL_SOCIALS = newSocials;
+            SOCIAL_LINKS = newLinks;
 
             await window.fbSync.saveDoc('settings', 'pricing', {
                 inrushFee: INRUSH_FEE,
                 adminFeeRate: ADMIN_FEE_RATE,
                 officialSocials: OFFICIAL_SOCIALS,
+                socialLinks: SOCIAL_LINKS,
                 updatedAt: new Date().toISOString()
             });
 
@@ -2108,9 +2152,9 @@
 
             document.querySelectorAll('.adm-nav-btn').forEach(btn => {
                 if (btn.dataset.admTab === secName) {
-                    btn.className = 'adm-nav-btn w-auto lg:w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition bg-skydeep text-white shadow-sm';
+                    btn.className = 'adm-nav-btn w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap transition bg-skydeep text-white shadow-sm';
                 } else {
-                    btn.className = 'adm-nav-btn w-auto lg:w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2.5 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep';
+                    btn.className = 'adm-nav-btn w-full px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2 whitespace-nowrap transition text-slate-600 hover:bg-skysoft hover:text-skydeep';
                 }
             });
             if (secName === 'calendar') renderCalendar();
