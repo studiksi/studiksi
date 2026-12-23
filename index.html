@@ -910,35 +910,21 @@
 
                         <!-- SECTION: KELOLA KATALOG -->
                         <div id="adm-sec-catalog" class="adm-section hidden space-y-5">
-                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm space-y-4">
-                                <h3 class="font-bold text-navy flex items-center gap-2">
-                                    <i data-lucide="plus-circle" class="w-4 h-4 text-skydeep"></i> Tambah Layanan Katalog
-                                </h3>
-                                <form onsubmit="handleAddService(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
-                                    <input type="text" id="srvName" placeholder="Nama Layanan" class="px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep" required>
-                                    <input type="text" inputmode="numeric" id="srvPrice" placeholder="Harga Mulai (Rp)" class="px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep" required>
-                                    <select id="srvUnit" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold text-navy">
-                                        <option value="Halaman">Halaman</option>
-                                        <option value="Soal">Soal</option>
-                                        <option value="Slide">Slide</option>
-                                        <option value="Paket">Paket</option>
-                                    </select>
-                                    <select id="srvIcon" class="px-3 py-2 rounded-xl border border-slate-200 bg-white font-semibold text-navy">
-                                        <option value="file-text">Dokumen</option>
-                                        <option value="presentation">Slide PPT</option>
-                                        <option value="calculator">Hitungan / Soal</option>
-                                        <option value="book-marked">Resume / Buku</option>
-                                        <option value="messages-square">Diskusi</option>
-                                        <option value="wand-2">Edit / Parafrase</option>
-                                    </select>
-                                    <button type="submit" class="py-2 px-4 rounded-xl bg-skydeep hover:bg-blue-700 text-white font-bold transition">+ Tambah</button>
-                                    <input type="text" id="srvDesc" placeholder="Deskripsi singkat layanan..." class="sm:col-span-2 lg:col-span-5 px-3 py-2 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep" required>
-                                </form>
+                            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <h3 class="font-bold text-navy text-lg flex items-center gap-2">
+                                        <i data-lucide="layout-grid" class="w-5 h-5 text-pinksoft"></i> Kelola Katalog
+                                    </h3>
+                                    <p class="text-xs text-slate-500 mt-0.5">Klik kartu layanan untuk mengelola paket, atau klik <strong>+ Tambah Layanan</strong> untuk membuat produk baru.</p>
+                                </div>
+                                <button type="button" onclick="openAddServiceModal()" class="btn-df btn-df-pink px-5 py-2.5 rounded-full text-xs whitespace-nowrap">
+                                    <i data-lucide="plus" class="w-4 h-4"></i> Tambah Layanan
+                                </button>
                             </div>
 
                             <div class="bg-white rounded-3xl p-5 sm:p-6 border border-blue-100 shadow-sm space-y-3">
-                                <h3 class="font-bold text-navy flex items-center gap-2">
-                                    <i data-lucide="layout-grid" class="w-4 h-4 text-pinksoft"></i> Daftar Layanan & Paket (Plan)
+                                <h3 class="font-bold text-navy flex items-center gap-2 text-sm sm:text-base">
+                                    <i data-lucide="package" class="w-4 h-4 text-skydeep"></i> Daftar Layanan & Paket (Plan)
                                 </h3>
                                 <div id="adminCatalogList" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch"></div>
                             </div>
@@ -1209,71 +1195,90 @@
                 </details>
 
                 <!-- Checkbox sudah membaca S&K -->
-                <label class="flex items-center gap-2 text-xs font-semibold text-navy cursor-pointer">
-                    <input type="checkbox" id="coAgreeSnk" class="w-4 h-4 accent-skydeep rounded">
-                    <span>Saya sudah membaca keseluruhan Syarat dan Ketentuan.</span>
+                <label class="flex items-start gap-2.5 p-3 rounded-2xl bg-skysoft/70 border border-blue-100 cursor-pointer">
+                    <input type="checkbox" id="coAgreeSnk" class="mt-0.5 w-4 h-4 accent-skydeep rounded" required>
+                    <span class="text-xs text-slate-600 leading-snug">Saya sudah membaca & menyetujui <strong>Syarat & Ketentuan</strong> pemesanan di Diksi Friends.</span>
                 </label>
 
                 <p id="coError" class="text-xs text-rose-600 font-semibold hidden"></p>
 
-                <button type="submit" class="w-full py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition">
-                    <i data-lucide="send" class="w-4 h-4"></i> Kirim Pesanan ke WhatsApp
-                </button>
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeCheckoutModal()" class="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="btn-df px-6 py-2.5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white text-xs shadow-sm">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> Kirim ke WhatsApp
+                    </button>
+                </div>
             </form>
         </div>
     </div>
 
-    <!-- Custom Toast Notification (No alert/confirm!) -->
-    <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden bg-navy text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-xl items-center gap-2">
-        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
-        <span id="toastMsg">Berhasil!</span>
-    </div>
-
-    <!-- Modal Pilih Paket / Plan Katalog -->
-    <div id="servicePlansModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4">
+    <!-- Modal Pop-up Tambah Layanan Katalog Baru -->
+    <div id="addServiceModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/55 backdrop-blur-sm p-4">
         <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-hidden shadow-2xl border border-blue-100 flex flex-col">
-            <!-- Header Banner Khas Diksi Friends -->
-            <div class="bg-gradient-to-r from-navy via-slate-800 to-skydeep px-6 py-5 text-white flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3 min-w-0">
-                    <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm text-white flex items-center justify-center shrink-0">
-                        <i id="plansModalIcon" data-lucide="presentation" class="w-5 h-5"></i>
-                    </div>
-                    <div class="min-w-0">
-                        <div class="text-[11px] font-semibold text-blue-200">Pilih Paket Layanan</div>
-                        <h3 id="plansModalTitle" class="text-xl font-bold truncate">PowerPoint (PPT)</h3>
-                    </div>
-                </div>
-                <button type="button" onclick="closeServicePlansModal()" class="w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center shrink-0 transition" title="Tutup">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <!-- Body List Pill Kartu Paket (Tampilan Baru) -->
-            <div class="p-5 sm:p-6 overflow-y-auto custom-scroll space-y-3">
-                <div id="plansModalList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
-
-                <div class="p-3.5 rounded-2xl bg-skysoft border border-blue-100 text-[11px] text-slate-600 leading-relaxed flex items-start gap-2.5">
-                    <span class="text-sm leading-none">💡</span>
-                    <span>Harga bertanda <strong>“✨ Mulai dari”</strong> adalah tarif awal. Harga akhir dapat menyesuaikan tingkat kesulitan, jumlah halaman, atau kebutuhan khusus pekerjaan.</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal Pop-up Tim Admin & Fee (80%) -->
-    <div id="adminTeamModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
-        <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[85vh] overflow-y-auto custom-scroll shadow-2xl border border-blue-100 p-6 space-y-4">
-            <div class="flex items-start justify-between gap-2 pb-3 border-b border-slate-100">
+            <!-- Header Modal -->
+            <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-3 bg-gradient-to-r from-skysoft/80 via-white to-pinkpale/60">
                 <div>
-                    <span class="text-[10px] font-bold bg-pinkpale text-pinksoft px-2.5 py-0.5 rounded-full">Detail Kerjaan & Fee 80%</span>
-                    <h3 id="teamModalTitle" class="text-xl font-bold text-navy mt-1">Admin</h3>
-                    <p id="teamModalSubtitle" class="text-xs text-slate-500 mt-0.5"></p>
+                    <span class="text-[10px] font-bold bg-pinkpale text-pinksoft px-2.5 py-0.5 rounded-full border border-pink-100">Katalog Baru</span>
+                    <h3 class="text-lg font-bold text-navy mt-0.5">Tambah Produk / Layanan Baru</h3>
                 </div>
-                <button type="button" onclick="closeAdminTeamModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-navy flex items-center justify-center shrink-0">
+                <button type="button" onclick="closeAddServiceModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-navy flex items-center justify-center shrink-0 transition">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <div id="teamModalBody" class="space-y-4"></div>
+
+            <!-- Form Isi Pop-up -->
+            <form onsubmit="handleAddServiceModalSubmit(event)" class="p-6 overflow-y-auto custom-scroll space-y-4 text-xs flex-1">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="sm:col-span-2">
+                        <label class="font-bold text-slate-700 block mb-1">Nama Produk / Layanan</label>
+                        <input type="text" id="newSrvName" placeholder="Contoh: Jasa Ketik" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep font-semibold" required>
+                    </div>
+                    <div>
+                        <label class="font-bold text-slate-700 block mb-1">Ikon Layanan</label>
+                        <select id="newSrvIcon" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-skydeep">
+                            <option value="file-text">Dokumen</option>
+                            <option value="presentation">Slide PPT</option>
+                            <option value="calculator">Hitungan / Soal</option>
+                            <option value="book-marked">Resume / Buku</option>
+                            <option value="messages-square">Diskusi</option>
+                            <option value="wand-2">Edit / Parafrase</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="font-bold text-slate-700 block mb-1">Deskripsi</label>
+                    <textarea id="newSrvDesc" rows="2" placeholder="Tulis deskripsi produk / layanan..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep" required></textarea>
+                </div>
+
+                <div>
+                    <label class="font-bold text-slate-700 block mb-1">SNK (Syarat & Ketentuan)</label>
+                    <textarea id="newSrvSnk" rows="2" placeholder="Tulis syarat & ketentuan khusus layanan ini (opsional)..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-skydeep"></textarea>
+                </div>
+
+                <!-- Bagian Plan Dinamis -->
+                <div class="pt-2 border-t border-slate-100 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="font-bold text-navy text-sm">Plan Layanan (Variasi, Harga & Satuan)</label>
+                        <button type="button" onclick="addTempPlanRow()" class="px-3.5 py-1.5 rounded-full bg-pinkpale hover:bg-pink-100 text-pinksoft border border-pink-200 font-bold text-[11px] flex items-center gap-1 transition">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Plan
+                        </button>
+                    </div>
+                    <div id="newSrvPlansContainer" class="space-y-2.5"></div>
+                </div>
+
+                <!-- Tombol Batal & Simpan -->
+                <div class="pt-4 border-t border-slate-100 flex items-center justify-end gap-2">
+                    <button type="button" onclick="closeAddServiceModal()" class="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
+                        Batal
+                    </button>
+                    <button type="submit" class="btn-df btn-df-pink px-6 py-2.5 rounded-full text-xs">
+                        Simpan
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -1286,7 +1291,7 @@
                         <i id="admCatModalIcon" data-lucide="layout-grid" class="w-5 h-5"></i>
                     </div>
                     <div class="min-w-0">
-                        <span class="text-[10px] font-bold bg-pinkpale text-pinksoft px-2 py-0.5 rounded-full">Kelola Paket / Plan</span>
+                        <span class="text-[10px] font-bold bg-pinkpale text-pinksoft px-2.5 py-0.5 rounded-full">Kelola Paket / Plan</span>
                         <h3 id="admCatModalTitle" class="text-lg font-bold text-navy truncate">Layanan</h3>
                     </div>
                 </div>
@@ -1398,15 +1403,21 @@
         </button>
     </nav>
 
+    <!-- Toast Notification Box -->
+    <div id="toastBox" class="fixed bottom-20 md:bottom-6 right-4 z-[60] hidden items-center gap-2 bg-navy text-white px-4 py-3 rounded-2xl shadow-xl border border-slate-700 text-xs font-semibold max-w-xs">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+        <span id="toastMsg">Berhasil!</span>
+    </div>
+
     <!-- Firebase SDK (Real-time Sync) -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // TODO: Jika tayang di Vercel, ganti objek firebaseConfig di bawah dengan config project Firebase milikmu
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'diksi-friends-prod';
-        const fallbackConfig = {
+        // Gunakan langsung config project Firebase stu-diksi milikmu
+        const appId = 'diksi-friends-prod';
+        const firebaseConfig = {
             apiKey: "AIzaSyDnfbJdHCQ0Dp6zQXiu508aPMlnfCGbis0",
             authDomain: "stu-diksi.firebaseapp.com",
             projectId: "stu-diksi",
@@ -1415,9 +1426,6 @@
             appId: "1:158438513819:web:c146c6f29a5f20e0e0ba3e",
             measurementId: "G-52L0VGZ8CR"
         };
-        const firebaseConfig = typeof __firebase_config !== 'undefined'
-            ? JSON.parse(__firebase_config)
-            : fallbackConfig;
 
         window.fbReady = false;
         window.fbSync = {
@@ -1435,10 +1443,13 @@
                 const auth = getAuth(app);
                 const db = getFirestore(app);
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
+                // Sign-in anonymous hanya jika belum ada user yang login (abaikan error jika Anonymous belum di-enable)
+                if (!auth.currentUser) {
+                    try {
+                        await signInAnonymously(auth);
+                    } catch (anonErr) {
+                        console.info('[Firebase] Anonymous Auth tidak aktif, lanjut tanpa anonymous:', anonErr.code || anonErr.message);
+                    }
                 }
 
                 const basePath = (col) => collection(db, 'artifacts', appId, 'public', 'data', col);
@@ -1458,6 +1469,23 @@
                             await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', col, String(id)));
                         } catch (err) {
                             console.warn(`[Firebase] Gagal hapus dari ${col}:`, err);
+                        }
+                    }
+                };
+
+                // Helper Login & Logout Admin via Firebase Auth (Username -> username@diksifriends.local)
+                window.fbAuthAdmin = {
+                    login: async (username, password) => {
+                        const cleanUser = String(username || '').trim().toLowerCase();
+                        const email = cleanUser.includes('@') ? cleanUser : `${cleanUser}@diksifriends.local`;
+                        return await signInWithEmailAndPassword(auth, email, password);
+                    },
+                    logout: async () => {
+                        await signOut(auth);
+                        try {
+                            await signInAnonymously(auth);
+                        } catch (e) {
+                            // Abaikan jika Anonymous Auth belum aktif
                         }
                     }
                 };
@@ -1651,7 +1679,7 @@
 
         // ======================== HELPERS ========================
         function syncBodyScrollLock() {
-            const modalIds = ['checkoutModal', 'servicePlansModal', 'adminTeamModal', 'adminCatalogModal', 'editCustomerModal', 'addCustomerModal'];
+            const modalIds = ['checkoutModal', 'servicePlansModal', 'adminTeamModal', 'adminCatalogModal', 'addServiceModal', 'editCustomerModal', 'addCustomerModal'];
             const anyOpen = modalIds.some(id => {
                 const el = document.getElementById(id);
                 return el && !el.classList.contains('hidden');
@@ -1696,9 +1724,15 @@
 
         function showToast(msg) {
             const box = document.getElementById('toastBox');
-            document.getElementById('toastMsg').textContent = msg;
+            const msgEl = document.getElementById('toastMsg');
+            if (!box || !msgEl) {
+                console.info('[Toast]', msg);
+                return;
+            }
+            msgEl.textContent = msg;
             box.classList.remove('hidden');
             box.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
             setTimeout(() => {
                 box.classList.add('hidden');
                 box.classList.remove('flex');
@@ -2125,28 +2159,61 @@
         }
 
         // ======================== ADMIN: AUTH & NAVIGATION ========================
-        function handleAdminLogin(e) {
+        async function handleAdminLogin(e) {
             e.preventDefault();
             const user = document.getElementById('loginUser').value.trim();
             const pass = document.getElementById('loginPass').value.trim();
             const errEl = document.getElementById('loginError');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
 
-            if (user === 'admin' && pass === 'admin123') {
+            if (!window.fbAuthAdmin) {
+                errEl.textContent = 'Koneksi Firebase Auth sedang dimuat, coba lagi sebentar.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Memeriksa...';
+            }
+            errEl.classList.add('hidden');
+
+            try {
+                await window.fbAuthAdmin.login(user, pass);
                 isAdminLoggedIn = true;
-                errEl.classList.add('hidden');
                 document.getElementById('adminLoginView').classList.add('hidden');
                 document.getElementById('adminDashboardView').classList.remove('hidden');
                 switchAdminSection('overview');
                 renderAdmin();
                 showToast('Selamat datang di Dashboard Admin!');
-            } else {
-                errEl.textContent = 'Username atau password salah!';
+            } catch (err) {
+                console.error('Login Admin gagal:', err);
+                const code = err && err.code ? err.code : '';
+                if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
+                    errEl.textContent = `Username atau password salah (${code}). Pastikan email di Firebase adalah diksifriends@diksifriends.local.`;
+                } else if (code === 'auth/operation-not-allowed') {
+                    errEl.textContent = 'Sign-in method Email/Password belum diaktifkan di Firebase Console.';
+                } else if (code === 'auth/unauthorized-domain') {
+                    errEl.textContent = 'Domain ini belum ditambahkan di Firebase Auth → Settings → Authorized domains.';
+                } else {
+                    errEl.textContent = `Gagal login: ${code || err.message || 'Unknown error'}`;
+                }
                 errEl.classList.remove('hidden');
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Masuk Dashboard';
+                }
             }
         }
 
-        function handleAdminLogout() {
+        async function handleAdminLogout() {
             isAdminLoggedIn = false;
+            try {
+                if (window.fbAuthAdmin) await window.fbAuthAdmin.logout();
+            } catch (err) {
+                console.warn('Logout Firebase:', err);
+            }
             document.getElementById('adminDashboardView').classList.add('hidden');
             document.getElementById('adminLoginView').classList.remove('hidden');
             showToast('Berhasil logout dari Admin.');
@@ -2288,45 +2355,130 @@
         }
 
         // ======================== ADMIN: KATALOG & PAKET POP-UP ========================
-        async function handleAddService(e) {
-            e.preventDefault();
-            const id = 'srv-' + Date.now();
-            const price = parseNumeric(document.getElementById('srvPrice').value);
-            const unit = document.getElementById('srvUnit').value;
-            const name = document.getElementById('srvName').value.trim();
-            const newSrv = {
-                id,
-                name,
-                price,
-                unit,
-                icon: document.getElementById('srvIcon').value,
-                desc: document.getElementById('srvDesc').value.trim(),
-                plans: [{ name, price, unit, isStart: false }]
-            };
-            servicesData.push(newSrv);
-            await window.fbSync.saveDoc('services', id, newSrv);
-            e.target.reset();
-            window.refreshAllViews();
-            showToast(`Layanan "${name}" ditambahkan!`);
-        }
+        let tempNewPlans = [];
 
-        async function deleteService(srvId) {
-            servicesData = servicesData.filter(x => x.id !== srvId);
-            await window.fbSync.removeDoc('services', srvId);
-            if (selectedAdminCatalogId === srvId) closeAdminCatalogModal();
-            window.refreshAllViews();
-            showToast('Layanan dihapus.');
-        }
+        function openAddServiceModal() {
+            const nameEl = document.getElementById('newSrvName');
+            const descEl = document.getElementById('newSrvDesc');
+            const snkEl = document.getElementById('newSrvSnk');
+            const iconEl = document.getElementById('newSrvIcon');
+            if (nameEl) nameEl.value = '';
+            if (descEl) descEl.value = '';
+            if (snkEl) snkEl.value = '';
+            if (iconEl) iconEl.value = 'file-text';
 
-        function openAdminCatalogModal(srvId) {
-            selectedAdminCatalogId = srvId;
-            renderAdminCatalogModal(srvId);
-            const modal = document.getElementById('adminCatalogModal');
+            // Default 1 baris plan siap diisi
+            tempNewPlans = [{ name: '', price: '', unit: 'Lembar', isStart: false }];
+            renderTempPlanRows();
+
+            const modal = document.getElementById('addServiceModal');
             if (modal) {
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
                 syncBodyScrollLock();
                 if (window.lucide) lucide.createIcons();
+            }
+        }
+
+        function closeAddServiceModal() {
+            const modal = document.getElementById('addServiceModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+                syncBodyScrollLock();
+            }
+        }
+
+        function addTempPlanRow() {
+            tempNewPlans.push({ name: '', price: '', unit: 'Lembar', isStart: false });
+            renderTempPlanRows();
+        }
+
+        function removeTempPlanRow(idx) {
+            if (tempNewPlans.length <= 1) {
+                showToast('Minimal harus ada 1 plan layanan.');
+                return;
+            }
+            tempNewPlans.splice(idx, 1);
+            renderTempPlanRows();
+        }
+
+        function updateTempPlanField(idx, field, value) {
+            if (tempNewPlans[idx]) tempNewPlans[idx][field] = value;
+        }
+
+        function renderTempPlanRows() {
+            const container = document.getElementById('newSrvPlansContainer');
+            if (!container) return;
+            container.innerHTML = tempNewPlans.map((p, idx) => `
+                <div class="p-3.5 rounded-2xl border border-pink-100 bg-pinkpale/30 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="font-bold text-navy text-xs">Plan ${idx + 1}</span>
+                        <button type="button" onclick="removeTempPlanRow(${idx})" class="px-2.5 py-1 rounded-full bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-[10px] transition">
+                            Hapus Plan
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+                        <input type="text" value="${(p.name || '').replace(/"/g, '&quot;')}" oninput="updateTempPlanField(${idx}, 'name', this.value)" placeholder="Nama plan (contoh: Ketik Word)" class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-skydeep font-semibold" required>
+                        <input type="text" inputmode="numeric" value="${p.price || ''}" oninput="updateTempPlanField(${idx}, 'price', this.value)" placeholder="Harga (contoh: 5000)" class="sm:col-span-3 px-3 py-2 rounded-xl border border-slate-200 bg-white focus:outline-none focus:ring-2 focus:ring-skydeep font-semibold" required>
+                        <select onchange="updateTempPlanField(${idx}, 'unit', this.value)" class="sm:col-span-4 px-2.5 py-2 rounded-xl border border-slate-200 bg-white font-semibold text-navy focus:outline-none focus:ring-2 focus:ring-skydeep">
+                            ${['Lembar', 'Halaman', 'Soal', 'Slide', 'Paket', 'File', 'Jam'].map(u => `<option value="${u}" ${(p.unit || 'Lembar') === u ? 'selected' : ''}>per ${u}</option>`).join('')}
+                        </select>
+                    </div>
+                    <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 cursor-pointer">
+                        <input type="checkbox" ${p.isStart ? 'checked' : ''} onchange="updateTempPlanField(${idx}, 'isStart', this.checked)" class="w-3.5 h-3.5 accent-pinksoft rounded">
+                        <span>Tandai harga sebagai "✨ Mulai dari"</span>
+                    </label>
+                </div>
+            `).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+
+        async function handleAddServiceModalSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('newSrvName').value.trim();
+            const desc = document.getElementById('newSrvDesc').value.trim();
+            const snk = (document.getElementById('newSrvSnk')?.value || '').trim();
+            const icon = document.getElementById('newSrvIcon').value;
+
+            const plans = tempNewPlans
+                .map(p => ({
+                    name: String(p.name || '').trim(),
+                    price: parseNumeric(p.price),
+                    unit: p.unit || 'Lembar',
+                    isStart: !!p.isStart
+                }))
+                .filter(p => p.name);
+
+            if (!plans.length) {
+                showToast('Isi minimal 1 plan layanan.');
+                return;
+            }
+
+            const id = 'srv-' + Date.now();
+            const minPlan = plans.reduce((min, cur) => (cur.price < min.price ? cur : min), plans[0]);
+            const newSrv = {
+                id,
+                name,
+                price: minPlan.price,
+                unit: minPlan.unit,
+                icon,
+                desc,
+                snk,
+                plans
+            };
+
+            // Auto simpan & langsung tutup pop-up seketika
+            servicesData.push(newSrv);
+            closeAddServiceModal();
+            window.refreshAllViews();
+            showToast(`Layanan "${name}" dengan ${plans.length} plan berhasil disimpan!`);
+
+            // Sinkronisasi ke Firebase di latar belakang
+            if (window.fbSync && typeof window.fbSync.saveDoc === 'function') {
+                window.fbSync.saveDoc('services', id, newSrv).catch(err => {
+                    console.warn('[Firebase] Gagal sinkronisasi layanan baru:', err);
+                });
             }
         }
 
